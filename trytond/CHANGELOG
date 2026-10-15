@@ -1,3 +1,5 @@
+* Add support for Python 3.15
+* Remove support for Python 3.10
 * Enforce access rights on the selection field strings (issue15271)
 * Prevent searching on password hash and reset password (issue15266)
 * Enforce access rights when exporting resource data (issue15264)

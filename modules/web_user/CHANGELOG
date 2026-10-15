@@ -1,3 +1,5 @@
+* Add support for Python 3.15
+* Remove support for Python 3.10
 * Prevent searching on password hash and reset password token (issue15266)
 * Forbid to read the user's reset password and password hash (issue15259 issue15263)
 

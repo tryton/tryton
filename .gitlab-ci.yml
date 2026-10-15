@@ -264,7 +264,7 @@ check-account-chart:
         path: ${PACKAGE}/coverage.xml
   parallel:
     matrix:
-      - PYTHON_VERSION: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+      - PYTHON_VERSION: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
 .test-db:
   extends: .test-tox
@@ -293,7 +293,7 @@ check-account-chart:
       command: ["-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
   parallel:
     matrix:
-      - PYTHON_VERSION: ["3.14"]
+      - PYTHON_VERSION: ["3.15"]
 
 .test-postgis:
   extends: .test-db
@@ -347,7 +347,7 @@ test-trytond-postgresql:
     TAG_PATTERN: '/^trytond-.*/'
   parallel:
     matrix:
-      - PYTHON_VERSION: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+      - PYTHON_VERSION: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
 check-doc-trytond-gis:
   extends: .check-doc
@@ -411,7 +411,7 @@ test-sao:
 
 test-demo:
   stage: test
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/python:3.10
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/python:3.11
   variables:
     TRYTOND_DATABASE__PATH: "$TMPDIR"
     PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"

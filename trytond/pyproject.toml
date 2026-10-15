@@ -17,7 +17,7 @@ dependencies = [
     'simpleeval',
     'werkzeug >= 0.12',
     ]
-requires-python = '>=3.10'
+requires-python = '>=3.11'
 maintainers = [
     {name = "Tryton", email = "foundation@tryton.org"},
     ]
@@ -48,7 +48,7 @@ email-validation = [
 graphviz = ['pydot']
 html2text = ['html2text']
 image = ['pillow']
-mjml = ['mrml; python_version < "3.14"']
+mjml = ['mrml; python_version < "3.15"']
 qrcode = [
     'qrcode[pil]',
     'webcolors',
