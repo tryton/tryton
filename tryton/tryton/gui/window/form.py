@@ -397,13 +397,14 @@ class Form(TabContent):
         if not revision:
             access = common.MODELACCESS[self.model]
             modified = self.screen.modified()
+            selected = bool(self.screen.selected_records)
             for name, sensitive in [
                     ('new', access['create'] and not modified),
                     ('save',
                         (access['create'] or access['write'])
                         and modified and not self.screen.readonly),
-                    ('remove', access['delete']),
-                    ('copy', access['create']),
+                    ('copy', access['create'] and selected),
+                    ('remove', access['delete'] and selected),
                     ('import', access['create']),
                     ]:
                 if name in self.buttons:

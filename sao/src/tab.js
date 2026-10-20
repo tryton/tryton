@@ -1156,13 +1156,14 @@
             if (!revision) {
                 var access = Sao.common.MODELACCESS.get(this.screen.model_name);
                 var modified = this.screen.modified();
+                let selected = Boolean(this.screen.selected_records.length);
                 const accesses = new Map([
                     ['new_', access.create && !modified],
                     ['save',
                         (access.create || access.write) &&
                         modified && !this.screen.readonly],
-                    ['delete_', access.delete],
-                    ['copy', access.create],
+                    ['copy', access.create && selected],
+                    ['delete_', access.delete && selected],
                     ['import', access.create],
                 ]);
                 for (const [name, access] of accesses) {
