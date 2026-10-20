@@ -1029,7 +1029,7 @@
                     () => {
                         this.info_bar.add(
                             Sao.i18n.gettext("Records removed."),
-                            'info');
+                            'warning');
                         this.screen.count_tab_domain(true);
                     }, () => {
                         this.info_bar.add(

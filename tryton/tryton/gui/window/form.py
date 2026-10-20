@@ -438,7 +438,8 @@ class Form(TabContent):
                 self.info_bar_add(
                     _('Records not removed.'), Gtk.MessageType.ERROR)
             else:
-                self.info_bar_add(_('Records removed.'), Gtk.MessageType.INFO)
+                self.info_bar_add(
+                    _('Records removed.'), Gtk.MessageType.WARNING)
                 self.screen.count_tab_domain(True)
 
     def sig_import(self, widget=None):
