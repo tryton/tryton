@@ -1023,7 +1023,7 @@
             let msg = Sao.i18n.ngettext(
                 "Are you sure you want to delete this record?",
                 "Are you sure you want to delete these %1 records?", size, size);
-            return Sao.common.sur.run(msg).then(() => {
+            return Sao.common.sur_danger.run(msg).then(() => {
                 this.disable_toolbar();
                 return this.screen.remove(true, false, true).then(
                     () => {

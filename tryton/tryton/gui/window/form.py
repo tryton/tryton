@@ -13,7 +13,8 @@ import tryton.common as common
 from tryton import plugins
 from tryton.action import Action
 from tryton.chat import Chat
-from tryton.common import RPCException, RPCExecute, sur, sur_3b, tempfile
+from tryton.common import (
+    RPCException, RPCExecute, sur_3b, sur_danger, tempfile)
 from tryton.common.common import selection as selection_
 from tryton.common.popup_menu import popup
 from tryton.common.underline import set_underline
@@ -432,7 +433,7 @@ class Form(TabContent):
             size) % {
                 'size': size,
                 }
-        if sur(msg):
+        if sur_danger(msg):
             if not self.screen.remove(delete=True, force_remove=True):
                 self.info_bar_add(
                     _('Records not removed.'), Gtk.MessageType.ERROR)
