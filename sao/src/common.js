@@ -3563,16 +3563,16 @@
             jQuery('<button/>', {
                 'class': 'btn btn-link',
                 'type': 'button',
-                'title': Sao.i18n.gettext("Cancel"),
-            }).text(Sao.i18n.gettext('Cancel')).click(() => {
+                'title': Sao.i18n.gettext("No"),
+            }).text(Sao.i18n.gettext("No")).click(() => {
                 this.close(dialog);
                 prm.reject();
             }).appendTo(dialog.footer);
             jQuery('<button/>', {
                 'class': 'btn btn-primary',
                 'type': 'button',
-                'title': Sao.i18n.gettext("OK"),
-            }).text(Sao.i18n.gettext('OK')).click(() => {
+                'title': Sao.i18n.gettext("Yes"),
+            }).text(Sao.i18n.gettext("Yes")).click(() => {
                 this.close(dialog);
                 prm.resolve();
             }).appendTo(dialog.footer);
