@@ -90,8 +90,12 @@ class View(
                 'readonly': Bool(Eval('name')),
                 }, depends=['name']), 'get_arch', setter='set_arch')
     basis = fields.Function(fields.Boolean("Basis"), 'get_basis')
-    inherit = fields.Many2One('ir.ui.view', 'Inherited View',
-            ondelete='CASCADE')
+    inherit = fields.Many2One(
+        'ir.ui.view', 'Inherited View', ondelete='CASCADE',
+        domain=['OR',
+            ('inherit', '=', None),
+            ('inherit.model', '!=', Eval('model')),
+            ])
     extensions = fields.One2Many(
         'ir.ui.view', 'inherit', "Extensions",
         filter=[
