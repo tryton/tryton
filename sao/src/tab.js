@@ -1027,14 +1027,16 @@
                 this.disable_toolbar();
                 return this.screen.remove(true, false, true).then(
                     () => {
-                        this.info_bar.add(
-                            Sao.i18n.gettext("Records removed."),
-                            'warning');
+                        let info_msg = Sao.i18n.ngettext(
+                            "%1 record removed.",
+                            "%1 records removed.", size, size)
+                        this.info_bar.add(info_msg, 'warning');
                         this.screen.count_tab_domain(true);
                     }, () => {
-                        this.info_bar.add(
-                            Sao.i18n.gettext("Records not removed."),
-                            'danger');
+                        let info_msg = Sao.i18n.ngettext(
+                            "No record removed.",
+                            "No records removed.", size)
+                        this.info_bar.add(info_msg, 'danger');
                     }).always(() => this.enable_toolbar());
             });
         },

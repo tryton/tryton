@@ -435,11 +435,17 @@ class Form(TabContent):
                 }
         if sur_danger(msg):
             if not self.screen.remove(delete=True, force_remove=True):
-                self.info_bar_add(
-                    _('Records not removed.'), Gtk.MessageType.ERROR)
+                info_msg = N_(
+                    "No record removed.", "No records removed.", size)
+                self.info_bar_add(info_msg, Gtk.MessageType.ERROR)
             else:
-                self.info_bar_add(
-                    _('Records removed.'), Gtk.MessageType.WARNING)
+                info_msg = N_(
+                    "%(size)d record removed.",
+                    "%(size)d records removed.",
+                    size) % {
+                        'size': size,
+                        }
+                self.info_bar_add(info_msg, Gtk.MessageType.WARNING)
                 self.screen.count_tab_domain(True)
 
     def sig_import(self, widget=None):
