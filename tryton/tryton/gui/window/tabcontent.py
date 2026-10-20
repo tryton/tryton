@@ -80,16 +80,16 @@ class TabContent(InfoBar):
                 icon_name='tryton-save',
                 accel_path='<tryton>/Form/Save'),
             ToolbarItem(
+                id='copy',
+                label=_("_Duplicate"),
+                icon_name='tryton-copy',
+                accel_path='<tryton>/Form/Duplicate'),
+            ToolbarItem(
                 id='reload',
                 label=_("_Reload/Undo"),
                 tooltip=_("Reload/Undo"),
                 icon_name='tryton-refresh',
                 accel_path='<tryton>/Form/Reload'),
-            ToolbarItem(
-                id='copy',
-                label=_("_Duplicate"),
-                icon_name='tryton-copy',
-                accel_path='<tryton>/Form/Duplicate'),
             ToolbarItem(
                 id='remove',
                 label=_("_Delete..."),

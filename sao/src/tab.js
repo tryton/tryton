@@ -52,14 +52,14 @@
                     label: Sao.i18n.gettext('Save'),
                     tooltip: Sao.i18n.gettext('Save this record'),
                 }, {
+                    id: 'copy',
+                    icon: 'tryton-copy',
+                    label: Sao.i18n.gettext('Duplicate'),
+                }, {
                     id: 'reload',
                     icon: 'tryton-refresh',
                     label: Sao.i18n.gettext('Reload/Undo'),
                     tooltip: Sao.i18n.gettext('Reload'),
-                }, {
-                    id: 'copy',
-                    icon: 'tryton-copy',
-                    label: Sao.i18n.gettext('Duplicate'),
                 }, {
                     id: 'delete_',
                     icon: 'tryton-delete',
