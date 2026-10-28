@@ -794,12 +794,30 @@ class ConfirmationDialog(MessageDialog):
 
 class SurDialog(ConfirmationDialog):
 
+    def build_dialog(self, *args, **kwargs):
+        dialog = super().build_dialog(*args, **kwargs)
+        dialog.set_default_response(Gtk.ResponseType.NO)
+        return dialog
+
     def __call__(self, message):
         response = super().__call__(message, buttons=Gtk.ButtonsType.YES_NO)
         return response == Gtk.ResponseType.YES
 
 
 sur = SurDialog()
+
+
+class SurDangerDialog(SurDialog):
+
+    def build_dialog(self, *args, **kwargs):
+        dialog = super().build_dialog(*args, **kwargs)
+        yes_button = dialog.get_widget_for_response(Gtk.ResponseType.YES)
+        yes_button.get_style_context().add_class(
+            Gtk.STYLE_CLASS_DESTRUCTIVE_ACTION)
+        return dialog
+
+
+sur_danger = SurDangerDialog()
 
 
 class Sur3BDialog(ConfirmationDialog):

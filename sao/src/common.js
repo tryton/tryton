@@ -3581,6 +3581,21 @@
     });
     Sao.common.sur = new Sao.common.SurDialog();
 
+    Sao.common.SurDangerDialog = Sao.class_(Sao.common.SurDialog, {
+        build_dialog: function(message, prm) {
+            var dialog = Sao.common.SurDangerDialog._super.build_dialog.call(
+                this, message, prm);
+            dialog.body.find('.alert')
+                .removeClass('alert-info')
+                .addClass('alert-danger');
+            dialog.footer.find('button.btn-primary')
+                .removeClass('btn-primary')
+                .addClass('btn-danger');
+            return dialog;
+        },
+    });
+    Sao.common.sur_danger = new Sao.common.SurDangerDialog();
+
     Sao.common.Sur3BDialog = Sao.class_(Sao.common.ConfirmationDialog, {
         build_dialog: function(message, prm) {
             var dialog = Sao.common.SurDialog._super.build_dialog.call(
