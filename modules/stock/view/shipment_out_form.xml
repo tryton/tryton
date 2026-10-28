@@ -41,9 +41,13 @@ this repository contains the full copyright notices and license terms. -->
             <field name="done_by"/>
         </page>
     </notebook>
-    <label name="state"/>
-    <field name="state"/>
-    <group col="-1" colspan="2" id="buttons">
+    <group col="2" colspan="2" id="states" yfill="1">
+        <label name="fulfillment_method"/>
+        <field name="fulfillment_method"/>
+        <label name="state"/>
+        <field name="state"/>
+    </group>
+    <group col="-1" colspan="2" id="buttons" yfill="1" yalign="1">
         <button name="cancel" icon="tryton-cancel"/>
         <button name="draft"/>
         <button name="wait"/>

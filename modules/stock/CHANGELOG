@@ -1,3 +1,4 @@
+* Add a fulfillment method for customer shipments and supplier returns
 * Add support for Python 3.15
 * Remove support for Python 3.10
 

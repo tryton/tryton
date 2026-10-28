@@ -7,7 +7,7 @@ from sql import Null
 from trytond.model import ModelView, Workflow, fields
 from trytond.modules.product import price_digits, round_price
 from trytond.pool import Pool, PoolMeta
-from trytond.pyson import Bool, Eval
+from trytond.pyson import Bool, Eval, If
 from trytond.transaction import Transaction
 
 
@@ -257,6 +257,15 @@ class ShipmentOutCostMixin(ShipmentCostMixin):
 
 class ShipmentOut(ShipmentOutCostMixin, metaclass=PoolMeta):
     __name__ = 'stock.shipment.out'
+
+    @classmethod
+    def __setup__(cls):
+        super().__setup__()
+        cls.carrier.domain = [
+            If(Eval('fulfillment_method') == 'pickup',
+                ('id', '=', None),
+                ()),
+            ]
 
     @property
     def shipment_cost_moves(self):

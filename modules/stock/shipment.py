@@ -6,7 +6,7 @@ from functools import partial
 from itertools import groupby
 
 from sql import Null
-from sql.conditionals import Coalesce
+from sql.conditionals import Case, Coalesce
 from sql.functions import CharLength
 
 from trytond.i18n import gettext, lazy_gettext
@@ -903,6 +903,12 @@ class ShipmentInReturn(
     origins = fields.Function(fields.Char('Origins'), 'get_origins')
     assigned_by = employee_field("Assigned By")
     done_by = employee_field("Done By")
+    fulfillment_method = fields.Function(
+        fields.Selection([
+                ('delivery', "Delivery"),
+                ('pickup', "Customer Pickup"),
+                ], "Fulfillment Method"),
+        'on_change_with_fulfillment_method')
     state = fields.Selection([
         ('draft', 'Draft'),
         ('waiting', 'Waiting'),
@@ -994,6 +1000,13 @@ class ShipmentInReturn(
     @fields.depends('from_location')
     def on_change_with_warehouse(self, name=None):
         return self.from_location.warehouse if self.from_location else None
+
+    @fields.depends('warehouse', 'delivery_address')
+    def on_change_with_fulfillment_method(self, name=None):
+        if self.warehouse and self.delivery_address:
+            if self.warehouse.address == self.delivery_address:
+                return 'pickup'
+        return 'delivery'
 
     @property
     def _move_planned_date(self):
@@ -1297,6 +1310,11 @@ class ShipmentOut(
     packed_by = employee_field("Packed By")
     shipped_by = employee_field("Shipped By")
     done_by = employee_field("Done By")
+    fulfillment_method = fields.Function(
+        fields.Selection([
+                ('delivery', "Delivery"),
+                ('pickup', "Customer Pickup"),
+                ], "Fulfillment Method"))
     state = fields.Selection([
         ('draft', 'Draft'),
         ('waiting', 'Waiting'),
@@ -1477,6 +1495,29 @@ class ShipmentOut(
     @fields.depends('customer')
     def on_change_with_customer_location(self, name=None):
         return self.customer.customer_location if self.customer else None
+
+    @fields.depends('warehouse', 'delivery_address')
+    def on_change_with_fulfillment_method(self):
+        if self.warehouse and self.delivery_address:
+            if self.warehouse.address == self.delivery_address:
+                return 'pickup'
+        return 'delivery'
+
+    @classmethod
+    def column_fulfillment_method(cls, tables):
+        pool = Pool()
+        Location = pool.get('stock.location')
+        table, _ = tables[None]
+        if 'warehouse' not in tables:
+            warehouse = Location.__table__()
+            tables['warehouse'] = {
+                None: (warehouse, table.warehouse == warehouse.id),
+                }
+        else:
+            warehouse, _ = tables['warehouse'][None]
+        return Case(
+            (table.delivery_address == warehouse.address, 'pickup'),
+            else_='delivery')
 
     def get_outgoing_moves(self, name):
         if self.warehouse_output == self.warehouse_storage:
