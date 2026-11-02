@@ -2,6 +2,7 @@
 # this repository contains the full copyright notices and license terms.
 import datetime as dt
 import logging
+import uuid
 from collections import defaultdict
 from decimal import Decimal
 from itertools import groupby, islice
@@ -107,9 +108,11 @@ mutation inventoryItemUpdate($id: ID!, $input: InventoryItemInput!) {
 
 
 MUTATION_INVENTORY_ACTIVATE = '''\
-mutation ActivateInventoryItem($inventoryItemId: ID!, $locationId: ID!) {
+mutation ActivateInventoryItem(
+        $inventoryItemId: ID!, $locationId: ID!, $idempotentKey: String!) {
     inventoryActivate(
-            inventoryItemId: $inventoryItemId, locationId: $locationId) {
+            inventoryItemId: $inventoryItemId, locationId: $locationId)
+            @idempotent(key: $idempotentKey) {
         userErrors {
             field
             message
@@ -119,8 +122,10 @@ mutation ActivateInventoryItem($inventoryItemId: ID!, $locationId: ID!) {
 
 
 MUTATION_INVENTORY_SET_QUANTITIES = '''\
-mutation InventorySet($input: InventorySetQuantitiesInput!) {
-    inventorySetQuantities(input: $input) {
+mutation InventorySet(
+        $input: InventorySetQuantitiesInput!, $idempotentKey: String!) {
+    inventorySetQuantities(input: $input)
+            @idempotent(key: $idempotentKey) {
         userErrors {
             field
             message
@@ -716,7 +721,6 @@ class Shop(metaclass=PoolMeta):
         inventory_items = InventoryItem.browse(products)
 
         input = {
-            'ignoreCompareQuantity': True,
             'name': 'available',
             'reason': 'other',
             }
@@ -729,11 +733,13 @@ class Shop(metaclass=PoolMeta):
                         MUTATION_INVENTORY_ACTIVATE, {
                             'inventoryItemId': quantity['inventoryItemId'],
                             'locationId': quantity['locationId'],
+                            'idempotentKey': str(uuid.uuid4()),
                             },
                         user_errors='inventoryActivate.userErrors')
                 self.shopify_request(
                     MUTATION_INVENTORY_SET_QUANTITIES, {
                         'input': input,
+                        'idempotentKey': str(uuid.uuid4()),
                         },
                     user_errors='inventorySetQuantities.userErrors')
             except GraphQLException as e:
@@ -747,6 +753,7 @@ class Shop(metaclass=PoolMeta):
             if inventory_item_id:
                 inventory_item_id = id2gid('InventoryItem', inventory_item_id)
                 quantity = {
+                    'changeFromQuantity': None,
                     'inventoryItemId': inventory_item_id,
                     'locationId': location_id,
                     'quantity': int(product.shopify_quantity),

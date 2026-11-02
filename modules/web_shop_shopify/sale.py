@@ -1,5 +1,7 @@
 # This file is part of Tryton.  The COPYRIGHT file at the top level of
 # this repository contains the full copyright notices and license terms.
+
+import uuid
 from collections import defaultdict
 from decimal import Decimal
 from itertools import zip_longest
@@ -135,8 +137,8 @@ QUERY_REFUND_CURSOR = '''\
 }'''
 
 MUTATION_REFUND_CREATE = '''\
-mutation RefundCreate($input: RefundInput!) {
-    refundCreate(input: $input) {
+mutation RefundCreate($input: RefundInput!, $idempotentKey: String!) {
+    refundCreate(input: $input) @idempotent(key: $idempotentKey) {
         userErrors {
             field
             message
@@ -651,8 +653,10 @@ class Sale(IdentifierMixin, metaclass=PoolMeta):
             if refund:
                 try:
                     shopify_request(
-                        MUTATION_REFUND_CREATE,
-                        {'input': refund},
+                        MUTATION_REFUND_CREATE, {
+                            'input': refund,
+                            'idempotentKey': str(uuid.uuid4()),
+                            },
                         user_errors='refundCreate.userErrors')
                 except GraphQLException as e:
                     raise ShopifyError(gettext(

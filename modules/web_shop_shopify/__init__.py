@@ -3,6 +3,6 @@
 
 from . import routes
 
-SHOPIFY_VERSION = '2024-10'
+SHOPIFY_VERSION = '2026-10'
 
 __all__ = [routes]
