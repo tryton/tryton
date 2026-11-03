@@ -24,9 +24,9 @@ Product
 =======
 
 The *Product* gains new properties to store the `UNECE code 5189
-<https://unece.org/fileadmin/DAM/trade/untdid/d16b/tred/tred5189.htm>`_ and the
+<https://service.unece.org/trade/untdid/d24a/tred/tred5189.htm>`_ and the
 `UNECE code 7161
-<https://unece.org/fileadmin/DAM/trade/untdid/i98a/uncl/uncl7161.htm>`_
+<https://service.unece.org/trade/untdid/d22b/tred/tred7161.htm>`_
 
 .. seealso::
 
@@ -39,9 +39,9 @@ Tax
 ===
 
 The *Tax* gains new properties to store the `UNECE code 5153
-<https://unece.org/fileadmin/DAM/trade/untdid/d16b/tred/tred5153.htm>`_ and the
+<https://unece.org/fileadmin/DAM/trade/untdid/d18b/tred/tred5153.htm>`_ and the
 `UNECE category code 5305
-<https://unece.org/fileadmin/DAM/trade/untdid/d16b/tred/tred5305.htm>`_
+<https://unece.org/fileadmin/DAM/trade/untdid/d17a/tred/tred5305.htm>`_
 
 .. seealso::
 

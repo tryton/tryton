@@ -1,3 +1,7 @@
+* Update UNCL5305 to version D.17A
+* Update UNCL5153 to version D.18B
+* Update UNCL7161 to version D.22B
+* Update UNCL5189 to version D.24A
 * Add support for Python 3.15
 * Remove support for Python 3.10
 
