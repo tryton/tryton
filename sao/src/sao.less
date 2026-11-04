@@ -1300,6 +1300,8 @@ img.icon {
         clear: both;
     }
     .form-one2many-menu, .form-many2many-menu {
+        padding: 2px 2px;
+
         .form-one2many-string, .form-many2many-string {
             display: inline-table;
             float: left;
@@ -1412,9 +1414,6 @@ img.icon {
     .nav-tabs {
         margin-bottom: 15px;
     }
-    .panel-heading {
-        padding: 2px 2px;
-    }
     fieldset.form-group_ {
         overflow: auto;
         > legend {
@@ -1423,6 +1422,18 @@ img.icon {
         }
         .form-container, .form-hcontainer, .form-vcontainer {
             vertical-align: middle;
+        }
+    }
+    .form-group-expandable {
+        margin-bottom: 0;
+
+        .panel-heading {
+            padding-left: 2px;
+            padding-right: 2px;
+
+            label {
+                margin: 5px;
+            }
         }
     }
 

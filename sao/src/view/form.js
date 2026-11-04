@@ -1029,9 +1029,7 @@ function eval_pyson(value){
                 'class': 'panel-body',
             }).appendTo(this.collapsible);
 
-            var title = jQuery('<label/>', {
-                'class': 'panel-title',
-            }).appendTo(heading);
+            var title = jQuery('<label/>').appendTo(heading);
             var link = jQuery('<a/>', {
                 'role': 'button',
                 'data-toggle': 'collapse',
