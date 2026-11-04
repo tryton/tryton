@@ -143,6 +143,15 @@ class Sale_WebShop(metaclass=PoolMeta):
         cls.save(sales)
         super().quote(sales)
 
+    @classmethod
+    @ModelView.button
+    def process(cls, sales):
+        for sale in sales:
+            if sale.web_shop:
+                sale._web_shop_set_incoterm()
+        cls.save(sales)
+        super().process(sales)
+
 
 class Opportunity(IncotermMixin, metaclass=PoolMeta):
     __name__ = 'sale.opportunity'
