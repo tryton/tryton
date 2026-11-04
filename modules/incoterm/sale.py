@@ -116,16 +116,30 @@ class Sale_WebShop(metaclass=PoolMeta):
             incoterms = []
         return incoterms
 
+    def _web_shop_set_incoterm(self):
+        if not self.web_shop:
+            return
+        if self._incoterm_required:
+            if not self.incoterm:
+                self.incoterm = self.web_shop.default_incoterm
+            if self.incoterm and self.incoterm.location:
+                if self.incoterm_location != self.shipment_address:
+                    self.incoterm_location = self.shipment_address
+            elif self.incoterm_location:
+                self.incoterm_location = None
+        else:
+            if self.incoterm:
+                self.incoterm = None
+            if self.incoterm_location:
+                self.incoterm_location = None
+
     @classmethod
     @ModelView.button
     @Workflow.transition('quotation')
     def quote(cls, sales):
         for sale in sales:
-            if sale.web_shop and sale._incoterm_required:
-                if not sale.incoterm:
-                    sale.incoterm = sale.web_shop.default_incoterm
-                if sale.incoterm and sale.incoterm.location:
-                    sale.incoterm_location = sale.shipment_address
+            if sale.web_shop:
+                sale._web_shop_set_incoterm()
         cls.save(sales)
         super().quote(sales)
 
