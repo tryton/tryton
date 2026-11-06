@@ -207,7 +207,12 @@ class OrderPoint(ModelSQL, ModelView):
             return self.location
 
     def get_rec_name(self, name):
-        return "%s @ %s" % (self.product.name, self.location.name)
+        pool = Pool()
+        Lang = pool.get('ir.lang')
+        lang = Lang.get()
+        quantity = lang.format_number_symbol(
+            self.target_quantity, self.unit, digits=self.unit.digits)
+        return f"{quantity} {self.product.rec_name} @ {self.location.name}"
 
     @classmethod
     def search_rec_name(cls, name, clause):
