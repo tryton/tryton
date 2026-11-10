@@ -4,6 +4,7 @@ import base64
 import json
 import logging
 import socket
+import ssl
 import threading
 import time
 import uuid
@@ -14,7 +15,7 @@ from urllib.request import Request, urlopen
 
 from gi.repository import GLib
 
-from tryton.config import CONFIG
+from tryton.config import CA_CERTS, CONFIG
 from tryton.jsonrpc import object_hook
 
 logger = logging.getLogger(__name__)
@@ -73,7 +74,9 @@ class Bus:
             logger.info('poll channels %s with last message %s',
                 channels, last_message)
             try:
-                response = urlopen(request, timeout=bus_timeout)
+                ssl_ctx = ssl.create_default_context(cafile=CA_CERTS)
+                response = urlopen(
+                    request, timeout=bus_timeout, context=ssl_ctx)
                 wait = 1
             except socket.timeout:
                 wait = 1
