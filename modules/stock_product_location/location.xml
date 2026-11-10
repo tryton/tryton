@@ -14,6 +14,32 @@ this repository contains the full copyright notices and license terms. -->
             <field name="name">product_location_tree</field>
         </record>
 
+        <record model="ir.ui.view" id="product_location_view_list_sequence">
+            <field name="model">stock.product.location</field>
+            <field name="type">tree</field>
+            <field name="name">product_location_list_sequence</field>
+        </record>
+
+        <record model="ir.action.act_window" id="act_stock_product_location">
+            <field name="name">Product Locations</field>
+            <field name="res_model">stock.product.location</field>
+        </record>
+        <record model="ir.action.act_window.view" id="act_stock_product_location_view1">
+            <field name="sequence" eval="10"/>
+            <field name="view" ref="product_location_view_tree"/>
+            <field name="act_window" ref="act_stock_product_location"/>
+        </record>
+        <record model="ir.action.act_window.view" id="act_stock_product_location_view2">
+            <field name="sequence" eval="20"/>
+            <field name="view" ref="product_location_view_form"/>
+            <field name="act_window" ref="act_stock_product_location"/>
+        </record>
+        <menuitem
+            parent="stock.menu_configuration"
+            action="act_stock_product_location"
+            sequence="50"
+            id="menu_stock_product_location"/>
+
         <record model="ir.model.access" id="access_stock_product_location">
             <field name="model">stock.product.location</field>
             <field name="perm_read" eval="True"/>

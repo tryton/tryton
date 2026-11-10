@@ -34,6 +34,12 @@ class ProductLocation(sequence_ordered(), ModelSQL, ModelView, MatchMixin):
                     [Eval('warehouse')], [])),
             ])
 
+    @classmethod
+    def __setup__(cls):
+        super().__setup__()
+        cls._order.insert(0, ('template', None))
+        cls._order.insert(1, ('product', None))
+
     @fields.depends('product', '_parent_product.template')
     def on_change_product(self):
         if self.product:

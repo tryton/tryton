@@ -45,6 +45,8 @@ class ProductLocationPlace(ModelSQL, ModelView):
                 'stock_product_location_place.'
                 'msg_stock_product_location_unique'),
             ]
+        cls._order.insert(0, ('template', None))
+        cls._order.insert(1, ('product', None))
 
     @fields.depends('product', '_parent_product.template')
     def on_change_product(self):

@@ -4,7 +4,7 @@ this repository contains the full copyright notices and license terms. -->
 <data>
     <xpath expr="/form/notebook" position="inside">
         <page name="locations">
-            <field name="locations" colspan="6"/>
+            <field name="locations" colspan="6" view_ids="stock_product_location.product_location_view_list_sequence"/>
         </page>
     </xpath>
 </data>
