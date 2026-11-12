@@ -2409,10 +2409,13 @@
                 } else if ((value.length == 3) &&
                     ((value[0] == 'AND') || (value[0] == 'OR')) &&
                     this.is_subdomain(value[1]) &&
+                    value[1] &&
                     (value[0] == value[1][0])) {
                     value = this.simplify(value[1]).concat([value[2]]);
                 }
-                return value.map(v => this.simplify(v));
+                return value
+                    .filter(v => !jQuery.isEmptyObject(v))
+                    .map(v => this.simplify(v));
             }
             return value;
         }

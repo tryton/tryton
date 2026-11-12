@@ -75,9 +75,10 @@ def simplify(value):
         elif (len(value) == 3
                 and value[0] in ('AND', 'OR')
                 and isinstance(value[1], list)
+                and value[1]
                 and value[0] == value[1][0]):
             value = simplify(value[1]) + [value[2]]
-        return [simplify(x) for x in value]
+        return [simplify(x) for x in value if x]
     return value
 
 
