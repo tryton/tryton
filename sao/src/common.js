@@ -1967,12 +1967,20 @@
                         'time'].includes(field.type)) {
                         if ((typeof value == 'string') && value.includes('..')) {
                             var values = value.split('..', 2);
-                            var lvalue = this.convert_value(field, values[0], this.context);
-                            var rvalue = this.convert_value(field, values[1], this.context);
-                            result.push([
-                                    this._clausify([field_name, '>=', lvalue]),
-                                    this._clausify([field_name, '<=', rvalue])
-                                    ]);
+                            let clause = [];
+                            if (values[0]) {
+                                let lvalue = this.convert_value(
+                                    field, values[0], this.context);
+                                clause.push(this._clausify(
+                                    [field_name, '>=', lvalue]));
+                            }
+                            if (values[1]) {
+                                let rvalue = this.convert_value(
+                                    field, values[1], this.context);
+                                clause.push(this._clausify(
+                                    [field_name, '<=', rvalue]));
+                            }
+                            result.push(clause);
                             return;
                         }
                         if ((typeof value == 'string') &&

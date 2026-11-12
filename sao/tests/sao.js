@@ -2039,6 +2039,13 @@
             c(['integer', '>=', 3]),
             c(['integer', '<=', 5])
             ]]],
+        [[c(['Integer', null, '..5'])], [[
+            c(['integer', '<=', 5])
+            ]]],
+        [[c(['Integer', null, '3..'])], [[
+            c(['integer', '>=', 3]),
+            ]]],
+        [[c(['Integer', null, '..'])], [[]]],
         [[c(['Timestamp', null, null])], [c(['timestamp', '=', null])]],
         [[c(['Reference', null, 'foo'])],
             [c(['reference', 'ilike', '%foo%'])]],

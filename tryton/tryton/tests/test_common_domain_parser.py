@@ -1073,6 +1073,15 @@ class DomainParserTestCase(TestCase):
                 (
                     [('Integer', None, '3..5')],
                     [[('integer', '>=', 3), ('integer', '<=', 5)]]),
+                (
+                    [('Integer', None, '..5')],
+                    [[('integer', '<=', 5)]]),
+                (
+                    [('Integer', None, '3..')],
+                    [[('integer', '>=', 3)]]),
+                (
+                    [('Integer', None, '..')],
+                    [[]]),
                 ([('Timestamp', None, None)], [('timestamp', '=', None)]),
                 (
                     [('Timestamp', '=', dt.date(2002, 12, 4).strftime('%x'))],

@@ -890,12 +890,16 @@ class DomainParser(object):
                             'datetime', 'timestamp', 'date', 'time'}:
                         if isinstance(value, str) and '..' in value:
                             lvalue, rvalue = value.split('..', 1)
-                            lvalue = convert_value(field, lvalue, self.context)
-                            rvalue = convert_value(field, rvalue, self.context)
-                            yield iter([
-                                    (field_name, '>=', lvalue),
-                                    (field_name, '<=', rvalue),
-                                    ])
+                            clause = []
+                            if lvalue:
+                                lvalue = convert_value(
+                                    field, lvalue, self.context)
+                                clause.append((field_name, '>=', lvalue))
+                            if rvalue:
+                                rvalue = convert_value(
+                                    field, rvalue, self.context)
+                                clause.append((field_name, '<=', rvalue))
+                            yield iter(clause)
                             continue
                         if (isinstance(value, str)
                                 and field['type'] in {'datetime', 'timestamp'}
