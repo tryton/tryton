@@ -511,7 +511,7 @@ def record(name, field_names):
                 "Field names cannot start with an underscore: %r" % name)
     field_names = tuple(map(sys.intern, field_names))
     type_dict = {
-        '__slots__': field_names,
+        '__slots__': frozenset(field_names),
         '__init__': __init__,
         '__getitem__': _getitem,
         '__setitem__': _setitem,
