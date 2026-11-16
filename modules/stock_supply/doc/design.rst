@@ -105,3 +105,17 @@ It calculates the stock level for each `product
 
     .. |Inventory & Stock --> Supply Stock| replace:: :menuselection:`Inventory & Stock --> Supply Stock`
     __ https://demo.tryton.org/wizard/stock.supply
+
+.. _model-stock.reporting.inventory.turnover:
+
+Inventory Turnover Reporting
+============================
+
+When the *Stock Supply Module* is activated, the inventory turnover report
+calculate also the lead time demand and compare it to the corresponding `Order
+Point <model-stock.order_point>`.
+
+.. seealso::
+
+   The `Inventory Turnover <stock:model-stock.reporting.inventory.turnover>`
+   report is introduced by the :doc:`Stock Module <stock:index>`.

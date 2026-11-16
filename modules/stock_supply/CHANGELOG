@@ -1,3 +1,4 @@
+* Calculate the lead time demand for the inventory turnover report
 * Add support for Python 3.15
 * Remove support for Python 3.10
 

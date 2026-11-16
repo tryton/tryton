@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- This file is part of Tryton.  The COPYRIGHT file at the top level of
+this repository contains the full copyright notices and license terms. -->
+<data>
+    <xpath expr="//field[@name='average_quantity']" position="after">
+        <label name="lead_time_demand"/>
+        <field name="lead_time_demand" symbol="unit"/>
+        <label name="order_point"/>
+        <field name="order_point"/>
+    </xpath>
+</data>
