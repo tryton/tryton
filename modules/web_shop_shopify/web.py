@@ -333,11 +333,33 @@ class Shop(metaclass=PoolMeta):
             max_retries=max_retries)
         if not result.ok:
             logger.exception(
-                "shopify request %s", format_args(
+                "shopify request %s\n"
+                "shopify result %s",
+                format_args(
                     [query], {
                         'variables': variables,
                         'headers': headers,
                         'max_retries': max_retries,
+                        }, logger.isEnabledFor(logging.DEBUG)),
+                format_args(
+                    [], {
+                        'ok': result.ok,
+                        'shop': result.shop,
+                        'log': {
+                            'code': result.log.code,
+                            'detail': result.log.detail,
+                            },
+                        'response': {
+                            'status': result.response.status,
+                            'body': result.response.body,
+                            'headers': result.response.headers,
+                            },
+                        'data': result.data,
+                        'extensions': result.extensions,
+                        'http_logs': [{
+                                'code': l.code,
+                                'detail': l.detail,
+                                } for l in result.http_logs]
                         }, logger.isEnabledFor(logging.DEBUG)))
             msg = []
             if result.log and result.log.detail:
