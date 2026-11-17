@@ -50,6 +50,26 @@ class ProductLocation(sequence_ordered(), ModelSQL, ModelView, MatchMixin):
         Location = Pool().get('stock.location')
         return Location.get_default_warehouse()
 
+    def get_rec_name(self, name):
+        if self.product:
+            product_name = self.product.rec_name
+        else:
+            product_name = self.template.rec_name
+        return f'{product_name} @ {self.location.rec_name}'
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        _, operator, operand, *extra = clause
+        if operator.startswith('!') or operator.startswith('not '):
+            bool_op = 'AND'
+        else:
+            bool_op = 'OR'
+        return [bool_op,
+            ('template.rec_name', operator, operand, *extra),
+            ('product.rec_name', operator, operand, *extra),
+            ('location.rec_name', operator, operand, *extra),
+            ]
+
 
 class Move(metaclass=PoolMeta):
     __name__ = 'stock.move'

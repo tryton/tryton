@@ -67,6 +67,20 @@ class ProductLocationPlace(ModelSQL, ModelView):
                     and warehouse.picking_location.type == 'storage'):
                 return warehouse.picking_location.id
 
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        _, operator, operand, *extra = clause
+        if operator.startswith('!') or operator.startswith('not '):
+            bool_op = 'AND'
+        else:
+            bool_op = 'OR'
+        return [bool_op,
+            ('template.rec_name', operator, operand, *extra),
+            ('product.rec_name', operator, operand, *extra),
+            ('location.rec_name', operator, operand, *extra),
+            ('place', operator, operand, *extra),
+            ]
+
 
 class Move(metaclass=PoolMeta):
     __name__ = 'stock.move'
