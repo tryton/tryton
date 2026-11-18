@@ -419,10 +419,12 @@ class Sale(IdentifierMixin, metaclass=PoolMeta):
                     },
                 {'id': refund['id']}, 'refund',
                 'refundLineItems', refund)
+            has_line_items = False
             for refund_line_item in shopify_refund_line_items:
+                has_line_items = True
                 line_item_id = gid2id(refund_line_item['lineItem']['id'])
                 refund_line_items[line_item_id].append(refund_line_item)
-            if refund['orderAdjustments']['nodes']:
+            if refund['orderAdjustments']['nodes'] and not has_line_items:
                 refunded_amount += Decimal(
                     refund['totalRefundedSet']['presentmentMoney']['amount'])
 
