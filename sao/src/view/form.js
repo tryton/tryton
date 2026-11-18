@@ -5119,8 +5119,9 @@ function eval_pyson(value){
                     key = removed_key_names[i];
                     this.remove(key, false);
                 }
+                this._set_button_sensitive();
             });
-            this._set_button_sensitive();
+            return prm;
         },
         _update_completion: function(text) {
             if (this.wid_text.prop('disabled')) {
