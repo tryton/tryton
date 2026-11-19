@@ -423,6 +423,13 @@ class Address(
             ]
 
     @classmethod
+    def copy(cls, addresses, default=None):
+        default = default.copy() if default is not None else {}
+        default.setdefault('identifiers', None)
+        default.setdefault('contact_mechanisms', None)
+        return super().copy(addresses, default=default)
+
+    @classmethod
     def check_modification(cls, mode, addresses, values=None, external=False):
         super().check_modification(
             mode, addresses, values=values, external=external)
