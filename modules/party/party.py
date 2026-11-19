@@ -279,12 +279,62 @@ class Party(
 
     @classmethod
     def copy(cls, parties, default=None):
-        if default is None:
-            default = {}
-        else:
-            default = default.copy()
+        pool = Pool()
+        Identifier = pool.get('party.identifier')
+        ContactMechanism = pool.get('party.contact_mechanism')
+
+        def copy_address(records, addresses, new_records, new_addresses):
+            for record, new_record in zip(records, new_records):
+                if not record.address:
+                    continue
+                try:
+                    idx = addresses.index(record.address)
+                except ValueError:
+                    continue
+                try:
+                    new_address = new_addresses[idx]
+                except IndexError:
+                    continue
+                new_record.address = new_address
+                yield new_record
+
+        default = default.copy() if default is not None else {}
         default.setdefault('code', None)
-        return super(Party, cls).copy(parties, default=default)
+
+        copy_identifier_address = (
+            'identifiers' not in default
+            and 'identifiers.address' not in default)
+        default.setdefault('identifiers.address', None)
+
+        copy_contact_mechanism_address = (
+            'contact_mechanisms' not in default
+            and 'contact_mechanisms.address' not in default)
+        default.setdefault('contact_mechanisms.address', None)
+
+        new_parties = super().copy(parties, default=default)
+
+        identifiers, contact_mechanisms = [], []
+        for party, new_party in zip(parties, new_parties):
+            if not party.addresses or not new_party.addresses:
+                continue
+            if copy_identifier_address:
+                identifiers.extend(copy_address(
+                        party.identifiers,
+                        party.addresses,
+                        new_party.identifiers,
+                        new_party.addresses))
+            if copy_contact_mechanism_address:
+                contact_mechanisms.extend(copy_address(
+                        party.contact_mechanisms,
+                        party.addresses,
+                        new_party.contact_mechanisms,
+                        new_party.addresses))
+        if identifiers:
+            Identifier.save(identifiers)
+        if contact_mechanisms:
+            ContactMechanism.save(contact_mechanisms)
+
+        return new_parties
 
     @classmethod
     def search_global(cls, text):
