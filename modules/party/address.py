@@ -246,6 +246,13 @@ class Address(
                                 address=address.rec_name))
         super(Address, cls).write(*args)
 
+    @classmethod
+    def copy(cls, addresses, default=None):
+        default = default.copy() if default is not None else {}
+        default.setdefault('identifiers', None)
+        default.setdefault('contact_mechanisms', None)
+        return super().copy(addresses, default=default)
+
     @fields.depends('subdivision', 'country')
     def on_change_country(self):
         if (self.subdivision
