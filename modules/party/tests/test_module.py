@@ -799,5 +799,55 @@ class PartyTestCase(
                 [(p.name, p.distance) for p in parties],
                 [('A', 0), ('B', None)])
 
+    @with_transaction()
+    def test_party_copy_identifiers_with_address(self):
+        pool = Pool()
+        Party = pool.get('party.party')
+        Address = pool.get('party.address')
+        Identifier = pool.get('party.identifier')
+
+        party = Party(name="Party")
+        party.addresses = [Address(), Address()]
+        party.save()
+        address1, address2 = party.addresses
+        party.identifiers = [
+            Identifier(code="1"),
+            Identifier(code="2", address=address2),
+            ]
+        party.save()
+
+        new_party, = Party.copy([party])
+
+        self.assertEqual(len(new_party.addresses), 2)
+        self.assertEqual(len(new_party.identifiers), 2)
+        self.assertEqual(new_party.identifiers[0].address, None)
+        self.assertEqual(
+            new_party.identifiers[1].address, new_party.addresses[1])
+
+    @with_transaction()
+    def test_party_copy_contact_mmechanisms_with_address(self):
+        pool = Pool()
+        Party = pool.get('party.party')
+        Address = pool.get('party.address')
+        ContactMechanism = pool.get('party.contact_mechanism')
+
+        party = Party(name="Party")
+        party.addresses = [Address(), Address()]
+        party.save()
+        address1, address2 = party.addresses
+        party.contact_mechanisms = [
+            ContactMechanism(value="bar", address=address1),
+            ContactMechanism(value="foo"),
+            ]
+        party.save()
+
+        new_party, = Party.copy([party])
+
+        self.assertEqual(len(new_party.addresses), 2)
+        self.assertEqual(len(new_party.contact_mechanisms), 2)
+        self.assertEqual(
+            new_party.contact_mechanisms[0].address, new_party.addresses[0])
+        self.assertEqual(new_party.contact_mechanisms[1].address, None)
+
 
 del ModuleTestCase
