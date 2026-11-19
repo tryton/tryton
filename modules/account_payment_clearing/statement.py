@@ -172,10 +172,10 @@ class StatementLine(metaclass=PoolMeta):
         pool = Pool()
         Move = pool.get('account.move')
         super().post_move(lines)
-        Move.post([l.payment.clearing_move for l in lines
-                if l.payment
-                and l.payment.clearing_move
-                and l.payment.clearing_move.state == 'draft'])
+        Move.post(list({l.payment.clearing_move for l in lines
+                    if l.payment
+                    and l.payment.clearing_move
+                    and l.payment.clearing_move.state == 'draft'}))
 
 
 class StatementRule(metaclass=PoolMeta):
