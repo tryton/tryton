@@ -428,6 +428,13 @@
         var tab = this.get_current();
         tab.close();
     };
+    Sao.Tab.tabs.reorder = function() {
+        let rank = new Map(
+            jQuery('#tablist').children().get().map(
+                (el, index) => [el.attributes.id.nodeValue, index]));
+        Sao.Tab.tabs.sort(
+            (a, b) => rank.get('nav-' + a.id) - rank.get('nav-' + b.id));
+    };
 
     Sao.Tab.create = function(attributes) {
         var tablist = jQuery('#tablist');
