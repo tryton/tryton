@@ -61,28 +61,29 @@ def decode_session_cookie(cookie):
     return cookie.rsplit(':', 2)
 
 
-def add_cookie(response, database, name, value):
+def add_cookie(response, database, name, value, secure=True):
     response.set_cookie(name, value,
         max_age=config.getint('session', 'max_age'),
         path=f'/{database}',
         domain=config.get('session', 'cookie_domain'),
-        secure=True, httponly=True, samesite='Strict')
+        secure=secure, httponly=True, samesite='Strict')
 
 
-def add_auth_cookies(response, database, username, userid, token):
+def add_auth_cookies(response, database, username, userid, token, secure=True):
     session_cookie = encode_session_cookie(username, userid, token)
-    add_cookie(response, database, TRYTON_SESSION_COOKIE, session_cookie)
+    add_cookie(
+        response, database, TRYTON_SESSION_COOKIE, session_cookie, secure)
 
 
-def remove_cookie(response, database, name):
+def remove_cookie(response, database, name, secure=True):
     response.set_cookie(
         name, '', expires=0, path=f'/{database}',
         domain=config.get('session', 'cookie_domain'),
-        secure=True, httponly=True, samesite='Strict')
+        secure=secure, httponly=True, samesite='Strict')
 
 
-def remove_auth_cookies(response, database):
-    remove_cookie(response, database, TRYTON_SESSION_COOKIE)
+def remove_auth_cookies(response, database, secure=True):
+    remove_cookie(response, database, TRYTON_SESSION_COOKIE, secure)
 
 
 class Request(BaseRequest):
