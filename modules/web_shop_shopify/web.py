@@ -803,6 +803,7 @@ class Shop(metaclass=PoolMeta):
                 query = f'-status:cancelled AND id:>{last_order_id}'
             else:
                 query = '-status:cancelled'
+            to_confirm = []
             orders = graphql.iterate(
                 shop, QUERY_ORDERS_CURSOR % {
                     'query': query,
@@ -832,6 +833,8 @@ class Shop(metaclass=PoolMeta):
                             'amount'])
                     sale.shopify_tax_adjustment = (
                         total_price - sale.total_amount)
+                    if cls.shopify_is_confirmed(order):
+                        to_confirm.append(sale)
                 Sale.save(sales)
                 to_quote = [
                     s for s in sales if s.party != s.web_shop.guest_party]
@@ -840,7 +843,14 @@ class Shop(metaclass=PoolMeta):
                 for sale, order in zip(sales, orders):
                     if sale.state != 'draft':
                         Payment.get_from_shopify(sale, order)
-                Sale.payment_confirm(sales)
+            if to_confirm:
+                Sale.confirm(to_confirm)
+
+    @classmethod
+    def shopify_is_confirmed(cls, order):
+        "Return is the sale must be confirmed according to Shopify"
+        return order['displayFinancialStatus'] in {
+            'PAID', 'PARTIALLY_REFUNDED', 'REFUNDED'}
 
     @classmethod
     def shopify_update_order(cls, shops=None):
@@ -904,6 +914,7 @@ class Shop(metaclass=PoolMeta):
         assert len(sales) == len(orders)
         to_update = {}
         states_to_restore = defaultdict(list)
+        to_confirm = []
         for sale, order in zip(sales, orders):
             assert sale.shopify_identifier == gid2id(order['id'])
             shop = sale.web_shop
@@ -915,6 +926,8 @@ class Shop(metaclass=PoolMeta):
                 sale.shopify_tax_adjustment = None
                 to_update[sale] = order
                 states_to_restore[sale.state].append(sale)
+            if cls.shopify_is_confirmed(order):
+                to_confirm.append(sale)
         Sale.write(list(to_update.keys()), {'state': 'draft'})
         with Transaction().set_context(_log=True):
             Sale.save(to_update.keys())
@@ -951,7 +964,8 @@ class Shop(metaclass=PoolMeta):
         for sale, order in zip(sales, orders):
             if sale.state != 'draft':
                 Payment.get_from_shopify(sale, order)
-        Sale.payment_confirm(sales)
+        if to_confirm:
+            Sale.confirm(to_confirm)
 
     @classmethod
     def check_modification(cls, mode, shops, values=None, external=False):

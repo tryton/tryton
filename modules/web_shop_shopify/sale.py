@@ -323,6 +323,7 @@ class Sale(IdentifierMixin, metaclass=PoolMeta):
                     'amount': None,
                     },
                 },
+            'displayFinancialStatus': None,
             'statusPageUrl': None,
             }
 
