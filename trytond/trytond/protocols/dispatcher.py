@@ -81,7 +81,7 @@ def login_w_cookies(request, database_name):
     response = app.make_response(request, (user_id, bus_url_host))
     add_auth_cookies(
         response, database_name, request.json['params'][0], str(user_id),
-        token)
+        token, secure=request.is_secure)
     return response
 
 
@@ -92,7 +92,7 @@ def logout_w_cookies(request, database_name):
     security.logout(
         database_name, user_id, token, context={'_request': request.context})
     response = app.make_response(request, None)
-    remove_auth_cookies(response, database_name)
+    remove_auth_cookies(response, database_name, secure=request.is_secure)
     return response
 
 
