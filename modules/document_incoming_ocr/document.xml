@@ -66,6 +66,7 @@ this repository contains the full copyright notices and license terms. -->
 
         <record model="ir.model.access" id="access_document_incoming_ocr_service_group_document_incoming_admin">
             <field name="model">document.incoming.ocr.service</field>
+            <field name="group" ref="document_incoming.group_document_incoming_admin"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="True"/>
             <field name="perm_create" eval="True"/>
