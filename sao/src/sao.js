@@ -473,15 +473,17 @@ var Sao = {
         } else {
             return;
         }
-        var tab;
+        let tab = Sao.Tab.tabs.get_current();
         if (!url) {
-            tab = Sao.Tab.tabs.get_current();
             if (tab) {
                 Sao.set_url(tab.get_url(), tab.name);
             }
         } else {
             url = decodeURIComponent(url);
-            for (const tab of Sao.Tab.tabs) {
+            if (tab && decodeURIComponent(tab.get_url()) == url) {
+                return;
+            }
+            for (tab of Sao.Tab.tabs) {
                 if (decodeURIComponent(tab.get_url()) == url) {
                     tab.show();
                     return;
