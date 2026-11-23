@@ -52,7 +52,7 @@ class Company(metaclass=PoolMeta):
             amounts[name] = dict.fromkeys(map(int, companies), Decimal(0))
 
         exp = {
-            c.id: Decimal(str(10.0 ** -c.currency.digits)) for c in companies}
+            c.id: Decimal(10) ** -c.currency.digits for c in companies}
         today = Date.today()
 
         amount = Sum(Coalesce(line.debit, 0) - Coalesce(line.credit, 0))

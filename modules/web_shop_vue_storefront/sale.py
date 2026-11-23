@@ -186,7 +186,7 @@ class Line(metaclass=PoolMeta):
         digits = self.__class__.unit_price.digits
         price_incl_tax = (
             amount_incl_tax / Decimal(str(self.quantity))
-            ).quantize(Decimal(1) / 10 ** digits[1])
+            ).quantize(Decimal(10) ** -digits[1])
         return {
             'name': self.product.name if self.product else '',
             'sku': self.product.vsf_sku if self.product else '',
@@ -201,7 +201,7 @@ class Line(metaclass=PoolMeta):
         digits = self.__class__.unit_price.digits
         price_incl_tax = (
             amount_incl_tax / Decimal(str(self.quantity))
-            ).quantize(Decimal(1) / 10 ** digits[1])
+            ).quantize(Decimal(10) ** -digits[1])
         return {
             'item_id': self.id,
             'sku': self.product.vsf_sku,

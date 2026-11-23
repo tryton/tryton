@@ -317,7 +317,7 @@ class LandedCost(Workflow, ModelSQL, ModelView, MatchMixin, ChatMixin):
         cost = self.cost
         costs = []
         digit = Move.unit_price.digits[1]
-        exp = Decimal(str(10.0 ** -digit))
+        exp = Decimal(10) ** -digit
         difference = cost
         for move in moves:
             quantity = Decimal(str(move.quantity))

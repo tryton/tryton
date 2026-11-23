@@ -81,7 +81,7 @@ class Line(metaclass=PoolMeta):
             return
         rate = 1 - self.unit_price / self.base_price
         return rate.quantize(
-            Decimal(1) / 10 ** self.__class__.discount_rate.digits[1])
+            Decimal(10) ** -self.__class__.discount_rate.digits[1])
 
     @fields.depends(
         'base_price', 'discount_rate',

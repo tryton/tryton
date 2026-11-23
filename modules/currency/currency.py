@@ -410,7 +410,7 @@ class Cron(ModelSQL, ModelView):
         Rate = pool.get('currency.currency.rate')
         values = getattr(self, 'fetch_%s' % self.source)(date)
 
-        exp = Decimal(Decimal(1) / 10 ** Rate.rate.digits[1])
+        exp = Decimal(10) ** -Rate.rate.digits[1]
         rates = Rate.search([
                 ('date', '=', date),
                 ])

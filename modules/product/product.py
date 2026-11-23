@@ -56,7 +56,7 @@ def round_price(value, rounding=None):
     if isinstance(value, int):
         return Decimal(value)
     return value.quantize(
-        Decimal(1) / 10 ** price_digits[1], rounding=rounding)
+        Decimal(10) ** -price_digits[1], rounding=rounding)
 
 
 def copy_template_filtered(

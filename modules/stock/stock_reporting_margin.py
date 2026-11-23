@@ -617,7 +617,7 @@ class CategoryTree(ModelSQL, ModelView):
         digits = self.__class__.margin.digits
         if self.profit is not None and self.revenue:
             return (self.profit / self.revenue).quantize(
-                Decimal(1) / 10 ** digits[1])
+                Decimal(10) ** -digits[1])
 
     def get_currency(self, name):
         pool = Pool()
