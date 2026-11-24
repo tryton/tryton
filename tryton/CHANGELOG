@@ -1,3 +1,4 @@
+* Support range syntax for timedelta in the domain parser
 * Add support for Python 3.15
 * Remove support for Python 3.10
 

@@ -887,7 +887,8 @@ class DomainParser(object):
                             operator = '='
                     if field['type'] in {
                             'integer', 'float', 'numeric',
-                            'datetime', 'timestamp', 'date', 'time'}:
+                            'datetime', 'timestamp', 'date', 'time',
+                            'timedelta'}:
                         if isinstance(value, str) and '..' in value:
                             lvalue, rvalue = value.split('..', 1)
                             clause = []

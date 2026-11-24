@@ -135,6 +135,29 @@ class DateTimes(BetweenDates):
                 widget.props.date_format + ' ' + widget.props.time_format)
 
 
+class TimeDeltas(Between):
+    _changed_signal = 'changed'
+
+    def __init__(self, converter=None):
+        self.converter = converter
+        super().__init__()
+        self.connect('focus-out-event', self._format)
+
+    def _format(self, widget, event):
+        value = widget.get_text()
+        value = common.timedelta.parse(value, self.converter)
+        value = common.timedelta.format(value, self.converter)
+        widget.set_text(value)
+
+    def _get_value(self, widget):
+        value = widget.get_text()
+        value = common.timedelta.parse(value, self.converter)
+        return common.timedelta.format(value, self.converter)
+
+    def _set_value(self, entry, value):
+        entry.set_text(value or '')
+
+
 class Numbers(Between):
     _changed_signal = 'changed'
 
@@ -631,7 +654,8 @@ class ScreenContainer(object):
                         selections.sort()
                     entry = Selection(tuple(selections))
                     entry.set_vexpand(True)
-                elif field['type'] in ('date', 'datetime', 'time'):
+                elif field['type'] in {
+                        'date', 'datetime', 'time', 'timedelta'}:
                     date_format = common.date_format(
                         self.screen.context.get('date_format'))
                     if field['type'] == 'date':
@@ -642,6 +666,10 @@ class ScreenContainer(object):
                             entry = Times(time_format)
                         elif field['type'] == 'datetime':
                             entry = DateTimes(date_format, time_format)
+                    elif field['type'] == 'timedelta':
+                        converter = self.screen.context.get(
+                            field.get('converter'))
+                        entry = TimeDeltas(converter)
                     entry.connect('activate', lambda *a: search())
                 elif field['type'] in ['integer', 'float', 'numeric']:
                     entry = Numbers()

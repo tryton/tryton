@@ -1964,7 +1964,7 @@
                     if ([
                         'integer', 'float', 'numeric',
                         'datetime', 'timestamp', 'date',
-                        'time'].includes(field.type)) {
+                        'time', 'timedelta'].includes(field.type)) {
                         if ((typeof value == 'string') && value.includes('..')) {
                             var values = value.split('..', 2);
                             let clause = [];

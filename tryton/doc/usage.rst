@@ -489,7 +489,7 @@ A list of values can be set using ``;`` as separator.
 
    It will find all records with ``Name`` equal to ``Michael`` or ``Pam``.
 
-A range of number values can be set using ``..``.
+A range of number or date/time values can be set using ``..``.
 
    For example: ``Amount: 100..500``
 

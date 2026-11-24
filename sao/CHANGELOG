@@ -1,3 +1,4 @@
+* Support range syntax for timedelta in the domain parser
 
 Version 8.2.0 - 2026-10-05
 --------------------------

@@ -488,7 +488,7 @@
 
                     var input;
                     var entry;
-                    var format, date_format, time_format;
+                    var format, date_format, time_format, converter;
                     switch (field.type) {
                         case 'boolean':
                             entry = input = jQuery('<select/>', {
@@ -542,6 +542,12 @@
                             format = Sao.common.moment_format(time_format);
                             entry = new Sao.ScreenContainer.Times(
                                 format, prefix + field.name);
+                            input = entry.el;
+                            break;
+                        case 'timedelta':
+                            converter = this.screen.context[field.converter];
+                            entry = new Sao.ScreenContainer.TimeDeltas(
+                                prefix + field.name, converter);
                             input = entry.el;
                             break;
                         case 'integer':
@@ -755,6 +761,36 @@
                 return entry;
             },
         });
+
+    Sao.ScreenContainer.TimeDeltas = Sao.class_(Sao.ScreenContainer.Between, {
+        init: function(id, converter=null) {
+            this.converter = converter;
+            Sao.ScreenContainer.TimeDeltas._super.init.call(this, id);
+            this.from.change(this._from_changed.bind(this));
+        },
+        build_entry: function(placeholder, el) {
+            let entry = jQuery('<input/>', {
+                'class': 'form-control input-sm',
+                'type': 'text',
+            }).appendTo(el);
+            entry.change(() => this._format(entry));
+            return entry;
+        },
+        _format: function(entry) {
+            let value = entry.val();
+            value = Sao.common.timedelta.parse(value, this.converter);
+            value = Sao.common.timedelta.format(value, this.converter);
+            entry.val(value);
+        },
+        _get_value: function(entry) {
+            let value = entry.val();
+            value = Sao.common.timedelta.parse(value, this.converter);
+            return Sao.common.timedelta.format(value, this.converter);
+        },
+        _set_value: function(entry, value) {
+            return entry.val(value);
+        },
+    });
 
     Sao.ScreenContainer.Numbers = Sao.class_(Sao.ScreenContainer.Between, {
         init: function(id) {
