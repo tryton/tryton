@@ -245,7 +245,7 @@ class Complaint(Workflow, ModelSQL, ModelView, ChatMixin):
     def get_origin(self):
         if self.type:
             origin = self.type.origin
-            return [('', ''), (origin.name, origin.name)]
+            return [('', ''), (origin.name, origin.string)]
         else:
             return []
 
