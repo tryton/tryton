@@ -522,15 +522,11 @@ class ModelStorage(Model):
                 cls._count_cache.set(
                     cls.__name__, max(count - len(records), 0))
 
-        ids = [r.id for r in records]
         if cls.__name__ in transaction.delete_records:
-            ids = ids[:]
-            for del_id in transaction.delete_records[cls.__name__]:
-                while ids:
-                    try:
-                        ids.remove(del_id)
-                    except ValueError:
-                        break
+            deleted_ids = transaction.delete_records[cls.__name__]
+            ids = [r.id for r in records if r.id not in deleted_ids]
+        else:
+            ids = [r.id for r in records]
         transaction.delete_records[cls.__name__].update(ids)
         return ids, on_delete
 
