@@ -13,6 +13,7 @@ from tryton.gui.window.view_form.screen import Screen
 from tryton.gui.window.win_form import WinForm
 from tryton.gui.window.win_search import WinSearch
 
+from .. import view_ids_for
 from .widget import Widget
 
 _ = gettext.gettext
@@ -138,7 +139,7 @@ class Many2One(Widget):
 
                 win = WinSearch(model, callback, sel_multi=False,
                     context=context, domain=domain, order=order,
-                    view_ids=self.attrs.get('view_ids', '').split(','),
+                    view_ids=view_ids_for('tree', self.attrs),
                     views_preload=self.attrs.get('views', {}),
                     new=self.create_access,
                     title=self.attrs.get('string'),
@@ -156,14 +157,12 @@ class Many2One(Widget):
             context = self.field.get_search_context(self.record)
         else:
             context = self.field.get_context(self.record)
-        # Remove first tree view as mode is form only
-        view_ids = self.attrs.get('view_ids', '').split(',')[1:]
         model = self.get_model()
         breadcrumb = list(self.view.screen.breadcrumb)
         breadcrumb.append(
             self.attrs.get('string') or common.MODELNAME.get(model))
         return Screen(model, domain=domain, context=context,
-            mode=['form'], view_ids=view_ids,
+            mode=['form'], view_ids=view_ids_for('form', self.attrs),
             views_preload=self.attrs.get('views', {}), readonly=self._readonly,
             exclude_field=self.attrs.get('relation_field'),
             breadcrumb=breadcrumb)
@@ -240,9 +239,10 @@ class Many2One(Widget):
                         self.value_from_id(*result[0]), force_change=True)
                 self._popup = False
                 self.changed = True
+
             win = WinSearch(model, callback, sel_multi=False,
                 context=context, domain=domain, order=order,
-                view_ids=self.attrs.get('view_ids', '').split(','),
+                view_ids=view_ids_for('tree', self.attrs),
                 views_preload=self.attrs.get('views', {}),
                 new=self.create_access, title=self.attrs.get('string'),
                 exclude_field=self.attrs.get('relation_field'))

@@ -130,3 +130,18 @@ class XMLViewParser:
             return
         parser = getattr(self, '_parse_%s' % node.tagName)
         parser(node, node_attrs)
+
+
+def view_ids_for(view_type, attributes):
+    "Return view_ids with mode as first"
+    mode = attributes.get('mode', 'tree,form').split(',')
+    view_ids = attributes.get('view_ids', '').split(',')
+    try:
+        idx = mode.index(view_type)
+        if idx < len(view_ids):
+            view_ids = view_ids[idx:] + view_ids[:idx]
+        else:
+            view_ids = []
+    except (ValueError, IndexError):
+        view_ids = []
+    return view_ids
