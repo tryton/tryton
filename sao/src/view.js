@@ -93,6 +93,18 @@
         }
     };
 
+    Sao.View.view_ids_for = function(view_type, attributes) {
+        let mode = (attributes.mode || 'tree,form').split(',');
+        let view_ids = (attributes.view_ids || '').split(',');
+        let idx = mode.indexOf(view_type);
+        if ((idx >= 0) & (idx < view_ids.length)) {
+            view_ids = [...view_ids.slice(idx), ...view_ids.slice(0, idx)];
+        } else {
+            view_ids = [];
+        }
+        return view_ids;
+    };
+
     Sao.View.XMLViewParser = Sao.class_(Object, {
         init: function(view, exclude_field, field_attrs) {
             this.view = view;

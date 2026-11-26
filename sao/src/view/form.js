@@ -2709,11 +2709,6 @@ function eval_pyson(value){
             } else {
                 context = this.field.get_context(this.record);
             }
-            var view_ids = (this.attributes.view_ids || '').split(',');
-            if (!jQuery.isEmptyObject(view_ids)) {
-                // Remove the first tree view as mode is form only
-                view_ids.shift();
-            }
             var model = this.get_model();
             var breadcrumb = jQuery.extend([], this.view.screen.breadcrumb);
             breadcrumb.push(
@@ -2722,7 +2717,7 @@ function eval_pyson(value){
                 'context': context,
                 'domain': domain,
                 'mode': ['form'],
-                'view_ids': view_ids,
+                'view_ids': Sao.View.view_ids_for('form', this.attributes),
                 'views_preload': this.attributes.views,
                 'readonly': this._readonly,
                 exclude_field: this.attributes.relation_field,
@@ -2889,21 +2884,17 @@ function eval_pyson(value){
             } else {
                 this._popup = true;
             }
-            let view_ids = (this.attributes.view_ids || '').split(',');
             if (this.has_target(value)) {
                 var m2o_id =
                     this.id_from_value(record.field_get(this.field_name));
                 if (evt && (evt.ctrlKey || evt.metaKey)) {
-                    if (!jQuery.isEmptyObject(view_ids)) {
-                        // Remove the first tree view as mode is form only
-                        view_ids.shift();
-                    }
                     var params = {};
                     params.model = this.get_model();
                     params.res_id = m2o_id;
                     params.mode = ['form'];
                     params.name = this.attributes.string;
-                    params.view_ids = view_ids;
+                    params.view_ids = Sao.View.view_ids_for(
+                        'form', this.attributes);
                     params.context = this.field.get_context(this.record);
                     Sao.Tab.create(params);
                     this._popup = false;
@@ -2953,7 +2944,8 @@ function eval_pyson(value){
                             context: context,
                             domain: domain,
                             order: order,
-                            view_ids: view_ids,
+                            view_ids: Sao.View.view_ids_for(
+                                'tree', this.attributes),
                             views_preload: (this.attributes.views || {}),
                             new_: this.create_access,
                             search_filter: parser.quote(text),
@@ -3079,8 +3071,8 @@ function eval_pyson(value){
                                 context: context,
                                 domain: domain,
                                 order: order,
-                                view_ids: (this.attributes.view_ids ||
-                                    '').split(','),
+                                view_ids: Sao.View.view_ids_for(
+                                    'tree', this.attributes),
                                 views_preload: (this.attributes.views ||
                                     {}),
                                 new_: this.create_access,
@@ -3792,8 +3784,8 @@ function eval_pyson(value){
                         context: context,
                         domain: domain,
                         order: order,
-                        view_ids: (this.attributes.view_ids ||
-                                '').split(','),
+                        view_ids: Sao.View.view_ids_for(
+                            'tree', this.attributes),
                         views_preload: this.attributes.views || {},
                         new_: !this.but_new.prop('disabled'),
                         search_filter: parser.quote(text),
@@ -3848,8 +3840,8 @@ function eval_pyson(value){
                         context: context,
                         domain: domain,
                         order: order,
-                        view_ids: (this.attributes.view_ids ||
-                                '').split(','),
+                        view_ids: Sao.View.view_ids_for(
+                            'tree', this.attributes),
                         views_preload: this.attributes.views || {},
                         new_: false,
                         title: title,
@@ -4405,8 +4397,8 @@ function eval_pyson(value){
                         context: context,
                         domain: domain,
                         order: order,
-                        view_ids: (this.attributes.view_ids ||
-                            '').split(','),
+                        view_ids: Sao.View.view_ids_for(
+                            'tree', this.attributes),
                         views_preload: this.attributes.views || {},
                         new_: this.create_access,
                         search_filter: parser.quote(value),
@@ -4438,8 +4430,8 @@ function eval_pyson(value){
                         context: context,
                         domain: domain,
                         order: order,
-                        view_ids: (this.attributes.view_ids ||
-                                '').split(','),
+                        view_ids: Sao.View.view_ids_for(
+                            'tree', this.attributes),
                         views_preload: this.attributes.views || {},
                         new_: false,
                         title: Sao.i18n.gettext(
@@ -4480,17 +4472,13 @@ function eval_pyson(value){
                 domain = [domain, add_remove];
             }
             var context = this.field.get_context(this.record);
-            var view_ids = (this.attributes.view_ids || '').split(',');
-            if (!jQuery.isEmptyObject(view_ids)) {
-                // Remove the first tree view as mode is form only
-                view_ids.shift();
-            }
             var model = this.attributes.relation;
             var breadcrumb = jQuery.extend([], this.view.screen.breadcrumb);
             breadcrumb.push(this.attributes.string || Sao.common.MODELNAME.get(model));
             return new Sao.Screen(model, {
                 'domain': domain,
-                'view_ids': view_ids,
+                'view_ids': Sao.View.view_ids_for(
+                    'form', this.attributes),
                 'mode': ['form'],
                 'views_preload': this.attributes.views,
                 'context': context,
