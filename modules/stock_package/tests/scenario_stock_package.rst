@@ -144,7 +144,8 @@ Package products::
     >>> package_pack.execute('add_move')
     >>> package_pack.form.source, = package_pack.form.allowed_moves
     >>> package_pack.execute('add_move')
-    >>> package_pack.execute('end')
+    >>> package_pack.state
+    'end'
     >>> shipment_pack.execute('end')
 
     >>> shipment_out.click('pack')
