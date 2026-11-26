@@ -18,6 +18,19 @@ from .common import IdentifiersMixin, gid2id, setattr_changed
 logger = logging.getLogger(__name__)
 
 
+def is_valid_phone(value):
+    if phonenumbers:
+        try:
+            phonenumber = phonenumbers.parse(value)
+        except NumberParseException as e:
+            logger.info("Skip phone %s", value, exc_info=e)
+            return False
+        if not phonenumbers.is_valid_number(phonenumber):
+            logger.info("Skip phone %s", value)
+            return False
+    return True
+
+
 class Party(IdentifiersMixin, metaclass=PoolMeta):
     __name__ = 'party.party'
 
@@ -75,15 +88,8 @@ class Party(IdentifiersMixin, metaclass=PoolMeta):
                         logger.info("Skip email %s", value, exc_info=e)
                         continue
                 elif types[0] == 'phone':
-                    if phonenumbers:
-                        try:
-                            phonenumber = phonenumbers.parse(value)
-                        except NumberParseException as e:
-                            logger.info("Skip phone %s", value, exc_info=e)
-                            continue
-                        if not phonenumbers.is_valid_number(phonenumber):
-                            logger.info("Skip phone %s", value)
-                            continue
+                    if not is_valid_phone(value):
+                        continue
                 contact_mechanisms.insert(index, ContactMechanism(
                         type=types[0], value=value))
         party.contact_mechanisms = sequence_reorder(contact_mechanisms)
@@ -104,7 +110,8 @@ class Party(IdentifiersMixin, metaclass=PoolMeta):
             address.save()
 
         contact_mechanisms = list(self.contact_mechanisms)
-        if phone := remove_forbidden_chars(shopify_address['phone']):
+        if ((phone := remove_forbidden_chars(shopify_address['phone']))
+                and is_valid_phone(phone)):
             index = len(contact_mechanisms)
             for i, contact_mechanism in enumerate(contact_mechanisms):
                 if (contact_mechanism.type in ['phone', 'mobile']
