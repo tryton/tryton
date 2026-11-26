@@ -12,6 +12,7 @@ from tryton.gui.window.view_form.screen import Screen
 from tryton.gui.window.win_form import WinForm
 from tryton.gui.window.win_search import WinSearch
 
+from .. import view_ids_for
 from .widget import Widget
 
 _ = gettext.gettext
@@ -202,7 +203,7 @@ class Many2Many(Widget):
             self._popup = False
         win = WinSearch(self.attrs['relation'], callback, sel_multi=True,
             context=context, domain=domain, order=order,
-            view_ids=self.attrs.get('view_ids', '').split(','),
+            view_ids=view_ids_for('tree', self.attrs),
             views_preload=self.attrs.get('views', {}),
             new=self.create_access,
             title=self.attrs.get('string'))
@@ -224,14 +225,12 @@ class Many2Many(Widget):
         if add_remove:
             domain = [domain, add_remove]
         context = self.field.get_context(self.record)
-        # Remove the first tree view as mode is form only
-        view_ids = self.attrs.get('view_ids', '').split(',')[1:]
         model = self.attrs['relation']
         breadcrumb = list(self.view.screen.breadcrumb)
         breadcrumb.append(
             self.attrs.get('string') or common.MODELNAME.get(model))
         return Screen(model, domain=domain,
-            view_ids=view_ids,
+            view_ids=view_ids_for('form', self.attrs),
             mode=['form'], views_preload=self.attrs.get('views', {}),
             context=context, breadcrumb=breadcrumb)
 

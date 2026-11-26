@@ -13,6 +13,7 @@ from tryton.gui.window.view_form.screen import Screen
 from tryton.gui.window.win_form import WinForm
 from tryton.gui.window.win_search import WinSearch
 
+from .. import view_ids_for
 from .widget import Widget
 
 _ = gettext.gettext
@@ -529,7 +530,7 @@ class One2Many(Widget):
         order = self.field.get_search_order(self.record)
         win = WinSearch(self.attrs['relation'], callback, sel_multi=True,
             context=context, domain=domain, order=order,
-            view_ids=self.attrs.get('view_ids', '').split(','),
+            view_ids=view_ids_for('tree', self.attrs),
             views_preload=self.attrs.get('views', {}),
             new=self.but_new.get_property('sensitive'),
             title=self.attrs.get('string'),

@@ -34,6 +34,8 @@ from tryton.gui.window.view_form.screen import Screen
 from tryton.gui.window.win_form import WinForm
 from tryton.gui.window.win_search import WinSearch
 
+from .. import view_ids_for
+
 _ = gettext.gettext
 logger = logging.getLogger(__name__)
 
@@ -934,13 +936,11 @@ class M2O(GenericText):
             return
         target_id = self.id_from_value(field.get(record))
 
-        # Remove first tree view as mode is form only
-        view_ids = self.attrs.get('view_ids', '').split(',')[1:]
         breadcrumb = list(self.view.screen.breadcrumb)
         breadcrumb.append(
             field.attrs.get('string') or common.MODELNAME.get(model))
         screen = Screen(model, domain=domain, context=context,
-            mode=['form'], view_ids=view_ids,
+            mode=['form'], view_ids=view_ids_for('form', self.attrs),
             exclude_field=field.attrs.get('relation_field'),
             breadcrumb=breadcrumb)
 
@@ -987,7 +987,7 @@ class M2O(GenericText):
             self._popup = False
         win = WinSearch(model, search_callback, sel_multi=False,
             context=context, domain=domain,
-            order=order, view_ids=self.attrs.get('view_ids', '').split(','),
+            order=order, view_ids=view_ids_for('tree', self.attrs),
             new=create_access, title=self.attrs.get('string'))
         win.screen.search_filter(quote(text))
         return win
@@ -1098,7 +1098,7 @@ class O2M(GenericText):
         breadcrumb.append(
             field.attrs.get('string') or common.MODELNAME.get(relation))
         screen = Screen(relation, mode=['tree', 'form'],
-            view_ids=self.attrs.get('view_ids', '').split(','),
+            view_ids=view_ids_for('tree', self.attrs),
             exclude_field=field.attrs.get('relation_field'),
             limit=None,
             context=self.view.screen.context,
@@ -1126,7 +1126,7 @@ class M2M(O2M):
         breadcrumb.append(
             field.attrs.get('string') or common.MODELNAME.get(relation))
         screen = Screen(relation, mode=['tree', 'form'],
-            view_ids=self.attrs.get('view_ids', '').split(','),
+            view_ids=view_ids_for('tree', self.attrs),
             exclude_field=field.attrs.get('relation_field'),
             limit=None,
             context=self.view.screen.context,
