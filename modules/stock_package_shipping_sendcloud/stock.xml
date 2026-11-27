@@ -7,5 +7,9 @@ this repository contains the full copyright notices and license terms. -->
             <field name="name">Create Sendcloud Shipping for Packages</field>
             <field name="wiz_name">stock.shipment.create_shipping.sendcloud</field>
         </record>
+        <record model="ir.action-res.group" id="act_create_shipping_wizard_group_stock">
+            <field name="action" ref="act_create_shipping_wizard"/>
+            <field name="group" ref="stock.group_stock"/>
+        </record>
     </data>
 </tryton>

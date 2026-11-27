@@ -95,6 +95,10 @@ this repository contains the full copyright notices and license terms. -->
             <field name="name">Split Shipment</field>
             <field name="wiz_name">stock.shipment.split</field>
         </record>
+        <record model="ir.action-res.group" id="wizard_split_shipment_group_stock">
+            <field name="action" ref="wizard_split_shipment"/>
+            <field name="group" ref="stock.group_stock"/>
+        </record>
 
         <record model="ir.ui.view" id="shipment_split_start_view_form">
             <field name="model">stock.shipment.split.start</field>

@@ -341,6 +341,10 @@ this repository contains the full copyright notices and license terms. -->
             <field name="name">Test Tax</field>
             <field name="wiz_name">account.tax.test</field>
         </record>
+        <record model="ir.action-res.group" id="wizard_tax_test_group_account">
+            <field name="action" ref="wizard_tax_test"/>
+            <field name="group" ref="group_account"/>
+        </record>
         <record model="ir.action.keyword" id="wizard_tax_test_keyword1">
             <field name="keyword">form_action</field>
             <field name="model">account.tax,-1</field>

@@ -320,6 +320,10 @@ this repository contains the full copyright notices and license terms. -->
             <field name="wiz_name">account.move.reconcile_lines</field>
             <field name="model" eval="None"/>
         </record>
+        <record model="ir.action-res.group" id="act_reconcile_lines_group_account">
+            <field name="action" ref="act_reconcile_lines"/>
+            <field name="group" ref="group_account"/>
+        </record>
         <record model="ir.action.keyword" id="act_reconcile_lines_keyword">
             <field name="keyword">form_action</field>
             <field name="model">account.move.line,-1</field>
@@ -335,6 +339,10 @@ this repository contains the full copyright notices and license terms. -->
             <field name="name">Unreconcile Lines</field>
             <field name="wiz_name">account.move.unreconcile_lines</field>
             <field name="model" eval="None"/>
+        </record>
+        <record model="ir.action-res.group" id="act_unreconcile_lines_group_account">
+            <field name="action" ref="act_unreconcile_lines"/>
+            <field name="group" ref="group_account"/>
         </record>
         <record model="ir.action.keyword" id="act_unreconcile_lines_keyword">
             <field name="keyword">form_action</field>
