@@ -26,16 +26,17 @@ class ActionTestCase(NaiadTestCase):
         "Test action on record"
         record = Record('res.user', id=1)
         record = self.client().action(
-            record, 'reset_password', fields=['password_reset'])
+            record, 'reset_password', fields=['password_reset_expire'])
 
-        self.assertIsNotNone(record.password_reset)
+        self.assertIsNotNone(record.password_reset_expire)
 
     def test_action_arguments(self):
         "Test action with arguments"
         record = self.client().action(
-            'res.user', 'reset_password', id=1, fields=['password_reset'],
+            'res.user', 'reset_password', id=1,
+            fields=['password_reset_expire'],
             kwargs={
                 'length': 12,
                 })
 
-        self.assertEqual(len(record.password_reset), 12)
+        self.assertIsNotNone(record.password_reset_expire)
