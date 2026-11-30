@@ -2,6 +2,7 @@
 # this repository contains the full copyright notices and license terms.
 
 from sql import Literal
+from sql.conditionals import Coalesce
 
 from trytond.pool import Pool
 
@@ -34,5 +35,5 @@ class AbstractMixin:
     def _where(cls, tables, withs):
         template = tables['line.product.template']
         where = super()._where(tables, withs)
-        where &= template.gift_card != Literal(True)
+        where &= Coalesce(template.gift_card, False) != Literal(True)
         return where
