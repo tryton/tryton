@@ -15,5 +15,8 @@ this repository contains the full copyright notices and license terms. -->
         <record model="ir.message" id="msg_customer_fingerprint_unique">
             <field name="text">The fingerprint must be unique by customer.</field>
         </record>
+        <record model="ir.message" id="msg_refund_delete_draft">
+            <field name="text">To delete Stripe refund "%(refund)s" you must reset it to draft state.</field>
+        </record>
     </data>
 </tryton>

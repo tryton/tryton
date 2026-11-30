@@ -18,6 +18,7 @@ from trytond.cache import Cache
 from trytond.i18n import gettext
 from trytond.model import (
     DeactivableMixin, Index, ModelSQL, ModelView, Workflow, fields)
+from trytond.model.exceptions import AccessError
 from trytond.modules.account_payment.exceptions import (
     PaymentValidationError, ProcessError)
 from trytond.modules.company.model import (
@@ -679,6 +680,18 @@ class PaymentBraintreeRefund(Workflow, ModelSQL, ModelView):
     @Workflow.transition('failed')
     def fail(cls, refunds):
         pass
+
+    @classmethod
+    def check_modification(cls, mode, refunds, values=None, external=False):
+        super().check_modification(
+            mode, refunds, values=values, external=external)
+        if mode == 'delete':
+            for refund in refunds:
+                if refund.state != 'draft':
+                    raise AccessError(gettext(
+                            'account_payment_braintree.'
+                            'msg_refund_delete_draft',
+                            refund=refund.rec_name))
 
     @classmethod
     def braintree_refund(cls, refunds=None):
