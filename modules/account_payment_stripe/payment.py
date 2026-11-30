@@ -826,6 +826,7 @@ class Refund(Workflow, ModelSQL, ModelView):
                 ('processing', 'succeeded'),
                 ('processing', 'failed'),
                 ('succeeded', 'failed'),
+                ('submitted', 'draft'),
                 ('approved', 'draft'),
                 ))
         cls._buttons.update({

@@ -609,6 +609,7 @@ class PaymentBraintreeRefund(Workflow, ModelSQL, ModelView):
                 ('approved', 'processing'),
                 ('processing', 'succeeded'),
                 ('processing', 'failed'),
+                ('submitted', 'draft'),
                 ('approved', 'draft'),
                 ))
         cls._buttons.update({
