@@ -280,7 +280,18 @@ class Invoice(Model):
                 return line.debit - line.credit
             else:
                 return Decimal(0)
-        return sum(map(balance, self.invoice.lines_to_pay))
+
+        def reconciled(line):
+            return line.reconciliation
+
+        def not_reconciled(line):
+            return not reconciled(line)
+
+        amount = sum(map(balance, filter(
+                    reconciled, self.invoice.lines_to_pay)))
+        amount -= sum(map(balance, filter(
+                    not_reconciled, self.invoice.payment_lines)))
+        return amount
 
     @classmethod
     def parse(cls, document):
