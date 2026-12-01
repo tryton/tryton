@@ -7,13 +7,12 @@ from .common import ProteusTestCase
 
 class TestWizard(ProteusTestCase):
 
-    def test_translation_clean(self):
-        translation_clean = Wizard('ir.translation.clean')
-        self.assertEqual(translation_clean.form.__class__.__name__,
-                'ir.translation.clean.start')
-        translation_clean.execute('clean')
-        self.assertEqual(translation_clean.form.__class__.__name__,
-            'ir.translation.clean.succeed')
+    def test_wizard_start_stateview(self):
+        "Testing a wizard displaying a StateView"
+        wizard = Wizard('ir.lang.config')
+        self.assertEqual(
+            wizard.form.__class__.__name__, 'ir.lang.config.start')
+        self.assertEqual(set(wizard.states), {'end', 'load'})
 
     def test_translation_export(self):
         Lang = Model.get('ir.lang')
