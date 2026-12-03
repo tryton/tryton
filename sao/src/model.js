@@ -773,8 +773,8 @@
                     }
                     var value = id2value[id];
                     if (record && value) {
-                        for (var key in this.modified_fields) {
-                            if (!this.modified_fields.hasOwnProperty(key)) {
+                        for (var key in record.modified_fields) {
+                            if (!record.modified_fields.hasOwnProperty(key)) {
                                 continue;
                             }
                             delete value[key];
