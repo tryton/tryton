@@ -466,12 +466,16 @@ class Report(URLMixin, PoolBase):
                     time.sleep(0.02 * (retry - count))
                 try:
                     subprocess.run(args, timeout=timeout, check=True)
-                except (subprocess.SubprocessError, OSError):
+                except (subprocess.SubprocessError, OSError) as e:
                     if count:
                         continue
-                    logger.error(
+                    if isinstance(e, (
+                                subprocess.CalledProcessError,
+                                subprocess.TimeoutExpired)):
+                        e.cmd = '...'
+                    logger.exception(
                         "fail to convert %s to %s",
-                        report.report_name, output_format, exc_info=True)
+                        report.report_name, output_format)
                     break
                 if os.path.exists(output_path):
                     with open(output_path, 'rb') as fp:
