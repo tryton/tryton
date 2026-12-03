@@ -73,7 +73,11 @@ class Email(ModelSQL, ModelView):
 
     content = fields.Many2One(
         'ir.action.report', "Content", required=True,
-        domain=[('template_extension', 'in', ['txt', 'html', 'xhtml'])],
+        domain=['OR',
+            [('template_extension', 'in', ['txt', 'html', 'xhtml']),
+                ('extension', '=', '')],
+            ('extension', 'in', ['txt', 'html', 'xhtml']),
+            ],
         help="The report used as email template.")
     attachments = fields.Many2Many(
         'notification.email.attachment', 'notification', 'report',
