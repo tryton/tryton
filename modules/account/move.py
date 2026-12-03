@@ -14,7 +14,8 @@ from sql.operators import Exists
 from trytond import backend
 from trytond.i18n import gettext
 from trytond.model import (
-    Check, DeactivableMixin, Index, ModelSQL, ModelView, dualmethod, fields)
+    Check, DeactivableMixin, Index, ModelSQL, ModelStorage, ModelView,
+    dualmethod, fields)
 from trytond.model.exceptions import AccessError
 from trytond.modules.currency.fields import Monetary
 from trytond.pool import Pool
@@ -1228,9 +1229,10 @@ class Line(DescriptionOriginMixin, MoveLineMixin, ModelSQL, ModelView):
 
     @property
     def origin_rec_name(self):
-        if self.origin:
+        if (isinstance(self.origin, ModelStorage) and self.origin.id >= 0):
             return self.origin.rec_name
-        elif self.move_origin:
+        elif (isinstance(self.move_origin, ModelStorage)
+                and self.move_origin.id >= 0):
             return self.move_origin.rec_name
         else:
             return ''

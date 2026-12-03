@@ -14,7 +14,7 @@ from sql.functions import Round
 
 from trytond.i18n import gettext
 from trytond.model import (
-    Check, Index, Model, ModelSQL, ModelView, Workflow, fields)
+    Check, Index, Model, ModelSQL, ModelStorage, ModelView, Workflow, fields)
 from trytond.model.exceptions import AccessError
 from trytond.modules.product import price_digits, round_price
 from trytond.pool import Pool
@@ -722,7 +722,7 @@ class Move(Workflow, ModelSQL, ModelView):
 
     @property
     def origin_name(self):
-        if self.origin and self.origin.id >= 0:
+        if (isinstance(self.origin, ModelStorage) and self.origin.id >= 0):
             return self.origin.rec_name
 
     @classmethod
@@ -761,7 +761,8 @@ class Move(Workflow, ModelSQL, ModelView):
         name = (lang.format_number_symbol(
                 self.quantity, self.unit, digits=self.unit.digits)
             + ' %s' % self.product.rec_name)
-        if origin := (self._rec_name_origin() or self.origin):
+        origin = self._rec_name_origin() or self.origin
+        if (isinstance(origin, ModelStorage) and origin.id >= 0):
             name += f' @ {origin.rec_name}'
         return name
 

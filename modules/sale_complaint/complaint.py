@@ -12,7 +12,8 @@ from sql.functions import CharLength
 from trytond import backend
 from trytond.i18n import gettext
 from trytond.model import (
-    ChatMixin, DeactivableMixin, Index, ModelSQL, ModelView, Workflow, fields)
+    ChatMixin, DeactivableMixin, Index, ModelSQL, ModelStorage, ModelView,
+    Workflow, fields)
 from trytond.model.exceptions import AccessError
 from trytond.modules.company.model import (
     employee_field, reset_employee, set_employee)
@@ -256,7 +257,9 @@ class Complaint(Workflow, ModelSQL, ModelView, ChatMixin):
         SaleLine = pool.get('sale.line')
         Invoice = pool.get('account.invoice')
         InvoiceLine = pool.get('account.invoice.line')
-        if not self.customer and self.origin and self.origin.id >= 0:
+        if (not self.customer
+                and isinstance(self.origin, ModelStorage)
+                and self.origin.id >= 0):
             if isinstance(self.origin, Sale):
                 self.customer = self.origin.party
             elif isinstance(self.origin, SaleLine):
@@ -268,12 +271,12 @@ class Complaint(Workflow, ModelSQL, ModelView, ChatMixin):
 
     @fields.depends('origin')
     def on_change_with_origin_id(self, name=None):
-        if self.origin:
+        if isinstance(self.origin, ModelStorage):
             return self.origin.id
 
     @fields.depends('origin')
     def on_change_with_origin_model(self, name=None):
-        if self.origin:
+        if isinstance(self.origin, ModelStorage):
             return self.origin.__class__.__name__
 
     @classmethod

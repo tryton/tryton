@@ -19,7 +19,8 @@ from sql import Literal, Null
 import trytond.config as config
 from trytond.i18n import gettext
 from trytond.model import (
-    Index, ModelSQL, ModelView, Unique, Workflow, dualmethod, fields)
+    Index, ModelSQL, ModelStorage, ModelView, Unique, Workflow, dualmethod,
+    fields)
 from trytond.model.exceptions import AccessError
 from trytond.modules.account_payment.exceptions import ProcessError
 from trytond.modules.company import CompanyReport
@@ -965,7 +966,7 @@ class Message(Workflow, ModelSQL, ModelView):
         return [(None, '')] + [(m, get_name(m)) for m in models]
 
     def get_rec_name(self, name):
-        if self.origin:
+        if (isinstance(self.origin, ModelStorage) and self.origin.id >= 0):
             return self.origin.rec_name
         else:
             return f'({self.id})'
