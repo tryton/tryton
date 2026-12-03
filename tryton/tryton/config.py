@@ -249,3 +249,7 @@ if not os.path.isdir(SOUNDS_DIR):
 
 TRYTON_ICON = GdkPixbuf.Pixbuf.new_from_file(
     os.path.join(PIXMAPS_DIR, 'tryton-icon.png'))
+
+CA_CERTS = os.path.join(get_config_dir(), 'ca_certs')
+if not os.path.isfile(CA_CERTS):
+    CA_CERTS = None

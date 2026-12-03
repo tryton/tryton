@@ -42,7 +42,8 @@ import tryton.rpc as rpc
 import tryton.translate as translate
 from tryton import __version__
 from tryton.cache import CacheDict
-from tryton.config import CONFIG, PIXMAPS_DIR, SOUNDS_DIR, TRYTON_ICON
+from tryton.config import (
+    CA_CERTS, CONFIG, PIXMAPS_DIR, SOUNDS_DIR, TRYTON_ICON)
 from tryton.exceptions import TrytonError, TrytonServerError
 from tryton.pyson import PYSONEncoder
 
@@ -987,7 +988,7 @@ def check_version(box, version=__version__):
 
     logger.info(_("Check URL: %s"), url)
     try:
-        context = ssl.create_default_context(cafile=rpc._CA_CERTS)
+        context = ssl.create_default_context(cafile=CA_CERTS)
         urllib.request.urlopen(HeadRequest(url), timeout=5, context=context)
     except (urllib.error.HTTPError, socket.timeout):
         return True

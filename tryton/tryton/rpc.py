@@ -2,7 +2,6 @@
 # this repository contains the full copyright notices and license terms.
 import http.client
 import logging
-import os
 import socket
 
 try:
@@ -13,7 +12,7 @@ except ImportError:
 from functools import partial
 
 from tryton import device_cookie, fingerprints
-from tryton.config import CONFIG, get_config_dir
+from tryton.config import CA_CERTS, CONFIG
 from tryton.exceptions import TrytonServerError, TrytonServerUnavailable
 from tryton.jsonrpc import Fault, ServerPool, ServerProxy
 
@@ -25,14 +24,11 @@ CONTEXT = {}
 _VIEW_CACHE = {}
 _TOOLBAR_CACHE = {}
 _KEYWORD_CACHE = {}
-_CA_CERTS = os.path.join(get_config_dir(), 'ca_certs')
-if not os.path.isfile(_CA_CERTS):
-    _CA_CERTS = None
 
-ServerProxy = partial(ServerProxy, fingerprints=fingerprints,
-    ca_certs=_CA_CERTS)
-ServerPool = partial(ServerPool, fingerprints=fingerprints,
-    ca_certs=_CA_CERTS)
+ServerProxy = partial(
+    ServerProxy, fingerprints=fingerprints, ca_certs=CA_CERTS)
+ServerPool = partial(
+    ServerPool, fingerprints=fingerprints, ca_certs=CA_CERTS)
 
 
 def context_reset():
