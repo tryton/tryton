@@ -822,7 +822,7 @@
                     }
                     var value = id2value[id];
                     if (record && value) {
-                        for (var key in this.modified_fields) {
+                        for (var key in record.modified_fields) {
                             delete value[key];
                         }
                         record.set(value, false);
