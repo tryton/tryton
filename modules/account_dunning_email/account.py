@@ -38,7 +38,10 @@ class DunningLevel(metaclass=PoolMeta):
     email_template = fields.Many2One(
         'ir.action.report', "Email Template",
         domain=[
-            ('template_extension', 'in', ['plain', 'html', 'xhtml']),
+            ['OR',
+                [('template_extension', 'in', ['plain', 'html', 'xhtml']),
+                    ('extension', '=', '')],
+                ('extension', 'in', ['txt', 'html', 'xhtml'])],
             ('model', '=', 'account.dunning'),
             ],
         states={
