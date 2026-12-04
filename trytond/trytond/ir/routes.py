@@ -130,7 +130,7 @@ def etag_for_files(paths, chunk_size=1024 * 1024):
 
 
 class ChainedFiles:
-    def __init__(self, paths, chunk_size=64 * 1014):
+    def __init__(self, paths, chunk_size=64 * 1024):
         self.paths = paths
         self.chunk_size = chunk_size
         self._files = []
