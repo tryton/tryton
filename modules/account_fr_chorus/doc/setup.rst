@@ -19,7 +19,7 @@ The application must have access to these APIs:
 
 You must now create a technical account following the `Connection to Chorus Pro
 guide
-<https://communaute.chorus-pro.gouv.fr/documentation/connection-to-chorus-pro/?lang=en>`_.
+<https://portail.chorus-pro.gouv.fr/aife_documentation?id=kb_article_view&sysparm_article=KB0011560>`_.
 And declare an API connection request by PISTE.
 
 You can not enter in the `Configuration <model-account.configuration>` the
@@ -35,5 +35,5 @@ On the configuration you can also choose between the "Qualification" or the
 
 .. note::
    Follow `Chorus Pro Quailification Portal
-   <https://communaute.chorus-pro.gouv.fr/documentation/chorus-pro-qualification-portal/?lang=en>`_
+   <https://portail.chorus-pro.gouv.fr/aife_documentation?id=kb_article_view&sysparm_article=KB0012879>`_
    to create a dataset for testing.
