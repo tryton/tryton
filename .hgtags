@@ -10191,3 +10191,4 @@ f81ae3c16cc5ab6f4a6d09b61339eb43a9e6e2fb production-7.8.6
 45be565c0388158d39b630b4218cb42ef4824f36 company-7.8.3
 48b2d8cd21171689f234ca6e320e5144f763ec84 account_stock_shipment_cost-7.8.1
 dd63e4779861ec17ec662aeadcaf6a9c718aba4e account_stock_landed_cost-7.8.1
+56c1e6ba4c171a67527870be94f723c566f299fe account_payment_sepa-7.8.8
