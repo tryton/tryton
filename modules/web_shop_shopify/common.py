@@ -3,7 +3,7 @@
 from urllib.parse import urljoin
 
 from trytond.i18n import lazy_gettext
-from trytond.model import fields
+from trytond.model import Model, fields
 from trytond.pool import Pool
 from trytond.pyson import Eval
 
@@ -189,5 +189,7 @@ class IdentifiersMixin(IdentifiersUpdateMixin):
 
 def setattr_changed(record, name, value):
     if getattr(record, name, object()) != value:
+        if isinstance(value, Model) and value.id and value.id >= 0:
+            value = value.id
         setattr(record, name, value)
         return True

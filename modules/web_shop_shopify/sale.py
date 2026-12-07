@@ -861,6 +861,7 @@ class Line(IdentifierMixin, metaclass=PoolMeta):
         if not line:
             line = cls(type='line')
             line.sale = sale
+            line.company = line.on_change_with_company()
             line.shopify_identifier = gid2id(line_item['id'])
             line.product = None
         setattr_changed(line, 'shopify_warehouse', warehouse)

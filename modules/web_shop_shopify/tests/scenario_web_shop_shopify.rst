@@ -542,7 +542,7 @@ Create an order on Shopify::
 
 Run fetch order::
 
-    >>> with config.set_context(shopify_orders=[gid2id(order['id'])]):
+    >>> with config.set_context(shopify_orders=[gid2id(order['id'])], company=None):
     ...     cron_fetch_order, = Cron.find([
     ...         ('method', '=', 'web.shop|shopify_fetch_order'),
     ...         ])
