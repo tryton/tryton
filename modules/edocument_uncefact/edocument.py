@@ -426,8 +426,9 @@ class Invoice(Model):
             line.unit = None
             digits = 0
 
-        line.product = cls._parse_cii_product(
+        product = cls._parse_cii_product(
             invoice_item.find('./{*}SpecifiedTradeProduct'), supplier=supplier)
+        line.product = product.id if product else None
         if line.product:
             line.on_change_product()
             if line.unit and line.unit.digits < digits:
