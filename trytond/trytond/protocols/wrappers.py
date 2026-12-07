@@ -115,12 +115,16 @@ class Request(BaseRequest):
     @property
     def decoded_data(self):
         if self.content_encoding == 'gzip':
+            data = []
+            size = 0
             with gzip.GzipFile(
                     fileobj=io.BytesIO(self.data), mode='rb') as stream:
-                data = stream.read(self.max_content_length + 1)
-            if len(data) > self.max_content_length:
-                raise RequestEntityTooLarge()
-            return data
+                while chunk := stream.read(64 * 1024):
+                    data.append(chunk)
+                    size += len(chunk)
+                    if size > self.max_content_length:
+                        raise RequestEntityTooLarge()
+            return b''.join(data)
         else:
             return self.data
 
