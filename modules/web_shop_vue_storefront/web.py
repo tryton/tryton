@@ -380,6 +380,7 @@ class Shop(metaclass=PoolMeta):
                 raise BadRequest()
         else:
             line = SaleLine(sale=sale)
+            line.company = line.on_change_with_company()
         line.set_vsf(data['cartItem'])
         line.save()
         return line.get_vsf()

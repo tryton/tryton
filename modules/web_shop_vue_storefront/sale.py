@@ -220,11 +220,12 @@ class Line(metaclass=PoolMeta):
         pool = Pool()
         Product = pool.get('product.product')
         try:
-            self.product, = Product.search([
+            product, = Product.search([
                     ('vsf_sku', '=', data['sku']),
                     ], limit=1)
         except ValueError:
             raise BadRequest()
+        self.product = product.id
         self.quantity = data['qty']
         self.on_change_product()
 
