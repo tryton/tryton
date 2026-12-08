@@ -220,7 +220,9 @@ class ModelStorage(Model):
                             }),
                     })
         if cls._log is None:
-            cls._log = not cls.__name__.startswith('ir.')
+            cls._log = (
+                not cls.__name__.startswith('ir.')
+                and issubclass(cls, ModelView))
 
     @classmethod
     def __post_setup__(cls):
