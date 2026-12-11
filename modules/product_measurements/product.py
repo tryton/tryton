@@ -59,8 +59,10 @@ class Template(metaclass=PoolMeta):
         "Volume", digits='volume_uom',
         states={
             'invisible': Eval('type').in_(NON_MEASURABLE),
-            'readonly': (Bool(Eval('length'))
-                & Bool(Eval('height')) & Bool(Eval('width'))),
+            'editable': ~(
+                Bool(Eval('length'))
+                & Bool(Eval('height'))
+                & Bool(Eval('width'))),
             },
         help="Volume for 1 default unit of measure.")
     volume_uom = fields.Many2One(
