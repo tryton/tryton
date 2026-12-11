@@ -6,8 +6,9 @@ Imports::
 
     >>> import datetime as dt
     >>> from decimal import Decimal
+    >>> from unittest.mock import patch
 
-    >>> from stdnum import iso11649
+    >>> from stdnum import get_cc_module, iso11649
 
     >>> from proteus import Model, Wizard
     >>> from trytond.modules.account.tests.tools import (
@@ -18,6 +19,12 @@ Imports::
     >>> from trytond.tests.tools import activate_modules, assertEqual, assertTrue
 
     >>> today = dt.date.today()
+
+Patch check VIES::
+
+    >>> eu_vat = get_cc_module('eu', 'vat')
+    >>> check_vies = patch.object(eu_vat, 'check_vies').start()
+    >>> check_vies.return_value = {'valid': True}
 
 Activate modules::
 
