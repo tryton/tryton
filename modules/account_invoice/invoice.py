@@ -142,10 +142,10 @@ class Invoice(
             ], "State", readonly=True, sort=False)
     invoice_date = fields.Date('Invoice Date',
         states={
-            'readonly': Eval('state').in_(
+            'readonly': ~Eval('state').in_(
                 If(Eval('type') == 'in',
-                    ['validated', 'posted', 'paid'],
-                    ['posted', 'paid'])),
+                    ['draft'],
+                    ['draft', 'validated'])),
             'required': Eval('state').in_(
                 If(Eval('type') == 'in',
                     ['validated', 'posted', 'paid'],
@@ -236,7 +236,12 @@ class Invoice(
             'invisible': ~Eval('cancel_move'),
             })
     account = fields.Many2One('account.account', 'Account', required=True,
-        states=_states,
+        states={
+            'readonly': ~Eval('state').in_(
+                If(Eval('type') == 'in',
+                    ['draft'],
+                    ['draft', 'validated'])),
+            },
         domain=[
             ('closed', '!=', True),
             ('company', '=', Eval('company', -1)),
