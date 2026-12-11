@@ -281,7 +281,8 @@ class Payment(Workflow, ModelSQL, ModelView, ChatMixin):
     reference_type = fields.Selection([
             (None, ""),
             ('creditor_reference', "Creditor Reference"),
-            ], "Reference Type")
+            ], "Reference Type",
+        states=_STATES)
     reference_type_string = reference_type.translated('reference_type')
     company = fields.Many2One(
         'company.company', "Company", required=True, states=_STATES)
