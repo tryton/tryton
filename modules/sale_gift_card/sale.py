@@ -90,8 +90,8 @@ class GiftCard(ModelSQL, ModelView):
     spent_on = fields.Reference(
         "Spent On", selection='get_spent_on',
         states={
-            'editable': Eval('id', -1) >= 0,
-        })
+            'editable': False,
+            })
 
     del _states
 
