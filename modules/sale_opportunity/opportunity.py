@@ -41,7 +41,7 @@ class SaleOpportunity(
     party = fields.Many2One(
         'party.party', "Party",
         states={
-            'readonly': Eval('state').in_(['converted', 'lost', 'cancelled']),
+            'readonly': _states_stop['readonly'],
             'required': ~Eval('state').in_(['lead', 'lost', 'cancelled']),
             },
         context={
