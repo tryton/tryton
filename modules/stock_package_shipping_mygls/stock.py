@@ -141,8 +141,8 @@ class ShipmentCreateShippingMyGLS(Wizard):
         shipment = self.record
         if shipment.shipping_reference:
             raise AccessError(
-                gettext('stock_package_shipping_mygls'
-                    '.msg_shipment_has_shipping_reference_number',
+                gettext('stock_package_shipping.'
+                    'msg_shipment_has_shipping_reference',
                     shipment=shipment.rec_name))
 
         credential = shipment.get_mygls_credential()

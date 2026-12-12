@@ -19,8 +19,5 @@ this repository contains the full copyright notices and license terms. -->
         <record model="ir.message" id="msg_general_merchandise">
             <field name="text">General Merchandise</field>
         </record>
-        <record model="ir.message" id="msg_shipment_has_reference_number">
-            <field name="text">You cannot create shipping for shipment "%(shipment)s" because it has already a reference number.</field>
-        </record>
     </data>
 </tryton>

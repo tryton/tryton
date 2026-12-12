@@ -389,6 +389,12 @@ class CreateShipping(Wizard):
             shipping_service = self.record.carrier.shipping_service
             method_name = 'validate_packing_%s' % shipping_service
             getattr(self.record, method_name)()
+        if self.record.shipping_reference:
+            raise AccessError(
+                gettext(
+                    'stock_package_shipping.'
+                    'msg_shipment_has_shipping_reference',
+                    shipment=self.record.rec_name))
         return 'end'
 
 

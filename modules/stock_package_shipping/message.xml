@@ -9,5 +9,8 @@ this repository contains the full copyright notices and license terms. -->
         <record model="ir.message" id="msg_shipment_without_carrier">
             <field name="text">The shipment "%(shipment)s" does not have a carrier set.</field>
         </record>
+        <record model="ir.message" id="msg_shipment_has_shipping_reference">
+            <field name="text">You cannot create shipping for shipment "%(shipment)s" because it has already a shipping reference number.</field>
+        </record>
     </data>
 </tryton>
