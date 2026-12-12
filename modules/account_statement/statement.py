@@ -446,7 +446,7 @@ class Statement(Workflow, ModelSQL, ModelView, ChatMixin):
         elif number < self.number_of_lines:
             raise StatementValidateError(
                 gettext('account_statement'
-                    '.msg_statement_wrong_number_of_lines_remove',
+                    '.msg_statement_wrong_number_of_lines_add',
                     statement=self.rec_name,
                     n=self.number_of_lines - number))
 
