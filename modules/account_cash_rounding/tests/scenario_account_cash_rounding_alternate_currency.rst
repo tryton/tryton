@@ -86,9 +86,9 @@ Create invoice::
     >>> line = invoice.lines.new()
     >>> line.account = accounts['revenue']
     >>> line.quantity = 1
-    >>> line.unit_price = Decimal('42.06')
+    >>> line.unit_price = Decimal('42.07')
     >>> invoice.untaxed_amount, invoice.tax_amount, invoice.total_amount
-    (Decimal('42.06'), Decimal('0.00'), Decimal('42.05'))
+    (Decimal('42.07'), Decimal('0.00'), Decimal('42.05'))
     >>> invoice.save()
     >>> invoice.total_amount
     Decimal('42.05')
@@ -108,3 +108,9 @@ Post invoice::
     (Decimal('21.02'), Decimal('0.00'))
     >>> line_to_pay.amount_second_currency
     Decimal('42.05')
+
+The posted move balances in the second currency::
+
+    >>> sum(line.amount_second_currency for line in invoice.move.lines
+    ...     if line.second_currency == eur)
+    Decimal('0.00')
