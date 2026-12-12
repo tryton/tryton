@@ -202,7 +202,7 @@ class Invoice(metaclass=PoolMeta):
                             'account_cash_rounding'
                             '.msg_missing_cash_rounding_account'))
                 if total_currency:
-                    line.amount_second_currency = total_currency
+                    line.amount_second_currency = -total_currency
                     line.second_currency = second_currency
                 lines = list(move.lines)
                 lines.append(line)
