@@ -85,8 +85,8 @@ class GiftCard(ModelSQL, ModelView):
     origin = fields.Reference(
         "Origin", selection='get_origin',
         states={
-            'editable': Eval('id', -1) >= 0,
-        })
+            'readonly': Eval('id', -1) >= 0,
+            })
     spent_on = fields.Reference(
         "Spent On", selection='get_spent_on',
         states={
