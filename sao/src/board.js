@@ -149,6 +149,7 @@
                 this.context = ctx;
                 this.domain = [];
                 this.update_domain([]);
+                params.domain = this.domain;
 
                 params.row_activate = this.row_activate.bind(this);
 
