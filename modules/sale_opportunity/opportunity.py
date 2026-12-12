@@ -73,7 +73,7 @@ class SaleOpportunity(
                 Get(Eval('context', {}), 'company', 0)),
             ])
     currency = fields.Many2One(
-        'currency.currency', "Currency", required=True, states=_states_start)
+        'currency.currency', "Currency", required=True, states=_states_stop)
     amount = Monetary(
         "Amount", currency='currency', digits='currency',
         states=_states_stop,
