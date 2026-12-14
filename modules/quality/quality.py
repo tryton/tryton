@@ -821,16 +821,16 @@ class Inspect(Wizard):
     def _operations(self):
         return {
             'quality.wizard_stock_shipment_in_inspect_receive': 'receive',
-            'quality.wizard_stock_shipment_in_inspect_done': 'done',
+            'quality.wizard_stock_shipment_in_inspect_do': 'do',
             'quality.wizard_stock_shipment_out_inspect_pick': 'pick',
             'quality.wizard_stock_shipment_out_inspect_pack': 'pack',
             'quality.wizard_stock_shipment_out_return_inspect_receive':
             'receive',
-            'quality.wizard_stock_shipment_out_return_inspect_done': 'done',
+            'quality.wizard_stock_shipment_out_return_inspect_do': 'do',
             'quality.wizard_stock_shipment_internal_inspect_ship': 'ship',
-            'quality.wizard_stock_shipment_internal_inspect_done': 'done',
+            'quality.wizard_stock_shipment_internal_inspect_do': 'do',
             'quality.wizard_production_inspect_run': 'run',
-            'quality.wizard_production_inspect_done': 'done',
+            'quality.wizard_production_inspect_do': 'do',
             }
 
     def operation(self, action_id):
