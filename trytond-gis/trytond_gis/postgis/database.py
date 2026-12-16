@@ -40,8 +40,8 @@ class BaseGeometryDumper(Dumper):
 class DatabaseMixin:
 
     @classmethod
-    def create(cls, connection, database_name):
-        super().create(connection, database_name)
+    def create(cls, connection, database_name, template='template0'):
+        super().create(connection, database_name, template=template)
 
         database = cls(database_name)
         with database.get_connection() as db_connection:
