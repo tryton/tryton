@@ -5,7 +5,6 @@ from functools import cache
 
 from geomet import wkb
 from psycopg.adapt import Dumper, Loader
-from psycopg.postgres import adapters
 from psycopg.pq import Format
 from psycopg.types import TypeInfo
 
@@ -40,8 +39,6 @@ class BaseGeometryDumper(Dumper):
 
 class DatabaseMixin:
 
-    _GIS_OIDS = None
-
     @classmethod
     def create(cls, connection, database_name):
         super().create(connection, database_name)
@@ -64,26 +61,22 @@ class DatabaseMixin:
             autocommit=autocommit, readonly=readonly,
             statement_timeout=statement_timeout)
 
-        if self._GIS_OIDS is None:
-            cursor = conn.cursor()
-            cursor.execute(
-                "SELECT 1 FROM pg_extension WHERE extname='postgis'")
-            if cursor.fetchone():
-                geometry_info = TypeInfo.fetch(conn, 'geometry')
-                geometry_info.register()
+        if not getattr(conn, '_tryton_postgis_geometry', False):
+            if geometry_info := TypeInfo.fetch(conn, 'geometry'):
+                geometry_info.register(conn)
 
-                adapters.register_loader(
+                conn.adapters.register_loader(
                     geometry_info.oid, GeometryBinaryLoader)
-                adapters.register_loader(geometry_info.oid, GeometryLoader)
+                conn.adapters.register_loader(
+                    geometry_info.oid, GeometryLoader)
 
-                adapters.register_dumper(
+                conn.adapters.register_dumper(
                     _GeoJSON, _make_dumper(geometry_info.oid))
-                adapters.register_dumper(
+                conn.adapters.register_dumper(
                     _GeoJSON, _make_binary_dumper(geometry_info.oid))
 
-                self._GIS_OIDS = {
-                    'geometry': geometry_info.oid,
-                    }
+                conn._tryton_postgis_geometry = True
+
         return conn
 
 
