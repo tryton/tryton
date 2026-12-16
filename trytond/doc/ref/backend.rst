@@ -40,6 +40,10 @@ Database
 
    Manage the connection to the named database.
 
+.. attribute:: server
+
+   The type of database server.
+
 .. method:: Database.connect()
 
    Connect to the database and return the instance.

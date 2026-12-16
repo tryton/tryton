@@ -15,6 +15,7 @@ class DatabaseInterface(object):
     '''
     Define generic interface for database connection
     '''
+    server = None
     flavor = None
 
     def __new__(cls, name=''):

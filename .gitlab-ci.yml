@@ -299,6 +299,7 @@ check-account-chart:
   extends: .test-db
   variables:
     DATABASE: postgis
+    DB_CACHE: postgis://
     POSTGIS_URI: postgis://postgres@postgis:5432/
     POSTGRES_HOST_AUTH_METHOD: trust
   script:

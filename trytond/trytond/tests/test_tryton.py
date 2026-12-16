@@ -74,6 +74,10 @@ if not (DB_NAME := os.environ.get('DB_NAME')):
     os.environ['DB_NAME'] = DB_NAME
 DB_CACHE = os.environ.get('DB_CACHE')
 
+POSTGRESQL_BACKEND = {'postgresql'}
+if backend.Database.server == 'postgresql':
+    POSTGRESQL_BACKEND.add(backend.name)
+
 
 def _cpu_count():
     try:
@@ -134,7 +138,7 @@ def restore_db_cache(name):
         cache_file = _db_cache_file(DB_CACHE, name)
         if backend.name == 'sqlite':
             result = _sqlite_copy(cache_file, restore=True)
-        elif backend.name == 'postgresql':
+        elif backend.name in POSTGRESQL_BACKEND:
             result = _pg_restore(cache_file)
     if result:
         Pool(DB_NAME).init()
@@ -143,18 +147,20 @@ def restore_db_cache(name):
 
 def backup_db_cache(name):
     if DB_CACHE:
-        if not DB_CACHE.startswith('postgresql://'):
+        if not any(DB_CACHE.startswith(f'{backend}://')
+                for backend in POSTGRESQL_BACKEND):
             os.makedirs(DB_CACHE, exist_ok=True)
         cache_file = _db_cache_file(DB_CACHE, name)
         if backend.name == 'sqlite':
             _sqlite_copy(cache_file)
-        elif backend.name == 'postgresql':
+        elif backend.name in POSTGRESQL_BACKEND:
             _pg_dump(cache_file)
 
 
 def _db_cache_file(path, name):
     hash_name = hashlib.shake_128(name.encode('utf8')).hexdigest(40 // 2)
-    if DB_CACHE.startswith('postgresql://'):
+    if any(DB_CACHE.startswith(f'{backend}://')
+            for backend in POSTGRESQL_BACKEND):
         return f"{DB_CACHE}/test-{hash_name}"
     else:
         return os.path.join(path, f'{hash_name}-{backend.name}.dump')
@@ -240,7 +246,8 @@ def _pg_restore(cache_file):
         cmd.append(cache_file)
         return not subprocess.call(cmd, env=env)
 
-    if cache_file.startswith('postgresql://'):
+    if any(cache_file.startswith(f'{backend}://')
+            for backend in POSTGRESQL_BACKEND):
         return restore_from_template()
     else:
         try:
@@ -272,7 +279,8 @@ def _pg_dump(cache_file):
         cmd.append(DB_NAME)
         return not subprocess.call(cmd, env=env)
 
-    if cache_file.startswith('postgresql://'):
+    if any(cache_file.startswith(f'{backend}://')
+            for backend in POSTGRESQL_BACKEND):
         dump_on_template()
     else:
         try:

@@ -480,6 +480,7 @@ def scalar_row(cursor, row):
 
 class Database(DatabaseInterface):
 
+    server = 'sqlite'
     _local = threading.local()
     _conn = None
     _list_cache = {}

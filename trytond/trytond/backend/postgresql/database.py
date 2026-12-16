@@ -182,6 +182,7 @@ class JSONContains(BinaryOperator):
 
 class Database(DatabaseInterface):
 
+    server = 'postgresql'
     index_translators = []
     _lock = RLock()
     _clean_last = None
