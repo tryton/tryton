@@ -1356,7 +1356,7 @@ class ExtensionTestCase(DBTestCase):
     def _activate_extension(cls):
         connection = Transaction().connection
         cursor = connection.cursor()
-        cursor.execute('CREATE EXTENSION "%s"' % cls.extension)
+        cursor.execute('CREATE EXTENSION IF NOT EXISTS "%s"' % cls.extension)
         connection.commit()
         backend.Database.clear_cache()
 
@@ -1365,7 +1365,7 @@ class ExtensionTestCase(DBTestCase):
     def _deactivate_extension(cls):
         connection = Transaction().connection
         cursor = connection.cursor()
-        cursor.execute('DROP EXTENSION "%s"' % cls.extension)
+        cursor.execute('DROP EXTENSION IF EXISTS "%s"' % cls.extension)
         connection.commit()
         backend.Database.clear_cache()
 
