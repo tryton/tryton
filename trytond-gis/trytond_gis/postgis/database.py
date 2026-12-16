@@ -47,6 +47,7 @@ class DatabaseMixin:
         with database.get_connection() as db_connection:
             cursor = db_connection.cursor()
             cursor.execute("CREATE EXTENSION postgis")
+        database.close()
 
     @classmethod
     def _connection_params(cls, name):
