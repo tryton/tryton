@@ -9712,3 +9712,4 @@ c23e6eefd2d2e7aca67fb8ebecc82b2f7d46b09f tryton-7.0.47
 24e82398b5948c50de0a24f509d799b13b889fb6 account_statement-7.0.9
 5394ae4075bd5964535c0260a2bdab7cdad70216 account_payment_stripe-7.0.10
 7bc59f7ea2f8310cb3c46dcd3b2f96c426481581 account_payment_clearing-7.0.7
+d22f7e1be51d727334ede6e2faa9d7d3f924da81 account_payment_braintree-7.0.2
