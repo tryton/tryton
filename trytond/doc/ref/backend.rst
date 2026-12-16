@@ -44,6 +44,10 @@ Database
 
    The type of database server.
 
+.. attribute:: flavor
+
+   The python-sql Flavor for the database.
+
 .. method:: Database.connect()
 
    Connect to the database and return the instance.
