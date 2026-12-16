@@ -9714,3 +9714,4 @@ c23e6eefd2d2e7aca67fb8ebecc82b2f7d46b09f tryton-7.0.47
 7bc59f7ea2f8310cb3c46dcd3b2f96c426481581 account_payment_clearing-7.0.7
 d22f7e1be51d727334ede6e2faa9d7d3f924da81 account_payment_braintree-7.0.2
 9e26086f08cec454b5b4a94ecc4bdef851eb1d99 account_dunning_email-7.0.1
+c8be7b195ef0ded1df20693cc6b8580b372c969f account_cash_rounding-7.0.3
