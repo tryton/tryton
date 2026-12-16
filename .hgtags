@@ -10399,3 +10399,4 @@ abad658df8bf739658ddbad4f7f789e5251ef83f incoterm-8.2.1
 6e6213672cc8f3b735522c2d5d9e113f8f735416 account_payment_clearing-8.2.1
 da6198cee9214a4d6066b613447e33d999a2d42a account_payment_braintree-8.2.1
 fca6729fa19807970cb6085a2dd605661ed60951 account_dunning_email-8.2.1
+6662b548a9a1639ae114ea104d26d214e1635c39 account_cash_rounding-8.2.1
