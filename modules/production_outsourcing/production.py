@@ -132,13 +132,16 @@ class Production(metaclass=PoolMeta):
         PurchaseLine = pool.get('purchase.line')
         Warning = pool.get('res.user.warning')
         super().draft(productions)
-        to_delete, pendings = [], set()
+        to_delete, pendings = [], []
         for production in productions:
+            pending = False
             for line in production.purchase_lines:
                 if line.purchase_state in {'draft', 'cancelled'}:
                     to_delete.append(line)
                 else:
-                    pendings.add(production)
+                    pending = True
+            if pending:
+                pendings.append(production)
         if pendings:
             names = ', '.join(p.rec_name for p in pendings[:5])
             if len(pendings) > 5:
@@ -161,13 +164,16 @@ class Production(metaclass=PoolMeta):
         PurchaseLine = pool.get('purchase.line')
         Warning = pool.get('res.user.warning')
         super().cancel(productions)
-        to_delete, pendings = [], set()
+        to_delete, pendings = [], []
         for production in productions:
+            pending = False
             for line in production.purchase_lines:
                 if line.purchase_state in {'draft', 'cancelled'}:
                     to_delete.append(line)
                 else:
-                    pendings.add(production)
+                    pending = True
+            if pending:
+                pendings.append(production)
         if pendings:
             names = ', '.join(p.rec_name for p in pendings[:5])
             if len(pendings) > 5:

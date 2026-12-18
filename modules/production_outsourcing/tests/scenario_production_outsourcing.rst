@@ -9,12 +9,16 @@ Imports::
     >>> from proteus import Model
     >>> from trytond.modules.account.tests.tools import create_chart, get_accounts
     >>> from trytond.modules.company.tests.tools import create_company
+    >>> from trytond.modules.production_outsourcing.exceptions import PurchaseWarning
     >>> from trytond.tests.tools import activate_modules, assertEqual
 
 Activate modules::
 
     >>> config = activate_modules(
     ...     'production_outsourcing', create_company, create_chart)
+
+    >>> Purchase = Model.get('purchase.purchase')
+    >>> Warning = Model.get('res.user.warning')
 
 Get accounts::
 
@@ -157,3 +161,69 @@ Validate the purchase::
 Do the production::
 
     >>> production.click('do')
+
+Reset to draft a production with purchase lines::
+
+    >>> production = Production()
+    >>> production.product = product
+    >>> production.bom = bom
+    >>> production.routing = routing
+    >>> production.quantity = 10
+    >>> production.click('wait')
+    >>> purchase_line, = production.purchase_lines
+    >>> purchase = purchase_line.purchase
+    >>> purchase.click('quote')
+    >>> purchase.click('confirm')
+
+    >>> draft_purchase = Purchase(party=supplier)
+    >>> draft_purchase_line = draft_purchase.lines.new()
+    >>> draft_purchase_line.product = service
+    >>> draft_purchase_line.quantity = 5
+    >>> draft_purchase_line.production = production
+    >>> draft_purchase.save()
+    >>> production.reload()
+    >>> len(production.purchase_lines)
+    2
+
+    >>> try:
+    ...     production.click('draft')
+    ... except PurchaseWarning as warning:
+    ...     Warning(user=config.user, name=warning.name).save()
+    ...     raise
+    Traceback (most recent call last):
+        ...
+    PurchaseWarning: ...
+    >>> production.click('draft')
+    >>> production.state
+    'draft'
+    >>> assertEqual(production.purchase_lines, [purchase_line])
+    >>> draft_purchase.reload()
+    >>> draft_purchase.lines
+    []
+
+Reset to draft a production with purchase lines::
+
+    >>> draft_purchase_line = draft_purchase.lines.new()
+    >>> draft_purchase_line.product = service
+    >>> draft_purchase_line.quantity = 5
+    >>> draft_purchase_line.production = production
+    >>> draft_purchase.save()
+    >>> production.reload()
+    >>> len(production.purchase_lines)
+    2
+
+    >>> try:
+    ...     production.click('cancel')
+    ... except PurchaseWarning as warning:
+    ...     Warning(user=config.user, name=warning.name).save()
+    ...     raise
+    Traceback (most recent call last):
+        ...
+    PurchaseWarning: ...
+    >>> production.click('cancel')
+    >>> production.state
+    'cancelled'
+    >>> assertEqual(production.purchase_lines, [purchase_line])
+    >>> draft_purchase.reload()
+    >>> draft_purchase.lines
+    []
