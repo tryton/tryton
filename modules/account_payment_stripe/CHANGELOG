@@ -1,3 +1,4 @@
+* Use current API version of major version endive from the stripe library
 * Add support for Python 3.15
 * Remove support for Python 3.10
 

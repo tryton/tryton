@@ -40,11 +40,15 @@ stripe.max_network_retries = config.getint(
     'account_payment_stripe', 'max_network_retries', default=3)
 
 RETRY_CODES = {'lock_timeout', 'token_in_use'}
-STRIPE_VERSION = '2026-11-18.endive'
-if STRIPE_VERSION != stripe.api_version:
+STRIPE_VERSION = '2026-09-30.endive'
+STRIPE_MAJOR_VERSION = STRIPE_VERSION.rsplit('.', 1)[-1]
+if STRIPE_MAJOR_VERSION != stripe.major_api_version:
     warnings.warn(
-        f"A new Stripe API version {stripe.api_version!r} is available",
+        "A new Stripe API major version "
+        f"{stripe.major_api_version!r} is available",
         DeprecationWarning)
+else:
+    STRIPE_VERSION = stripe.api_version
 
 
 class Journal(metaclass=PoolMeta):
