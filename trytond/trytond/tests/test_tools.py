@@ -8,6 +8,7 @@ import email.message
 import os
 import threading
 import unittest
+import warnings
 from copy import deepcopy
 from decimal import Decimal
 from io import BytesIO
@@ -1569,6 +1570,13 @@ class ProcessLocalTestCase(TestCase):
     def setUpClass(cls):
         super().setUpClass()
         set_start_method('fork', force=True)
+        warnings_context = warnings.catch_warnings()
+        warnings_context.__enter__()
+        cls.addClassCleanup(warnings_context.__exit__)
+        # Since Python 3.12 os.fork() raise a DeprecationWarning
+        # which fails the test when warnings are considered as error
+        warnings.filterwarnings(
+            'ignore', message=r'.*fork.*', category=DeprecationWarning)
 
     @classmethod
     def tearDownClass(cls):
