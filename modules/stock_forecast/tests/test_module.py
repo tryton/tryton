@@ -328,8 +328,7 @@ class StockForecastTestCase(CompanyTestMixin, ModuleTestCase):
 
             with Transaction().set_context(
                     active_model=Forecast.__name__, active_id=forecast.id):
-                session_id, _, _ = ForecastComplete.create()
-                forecast_complete = ForecastComplete(session_id)
+                forecast_complete = ForecastComplete()
                 forecast_complete.ask.company = company
                 forecast_complete.ask.warehouse = warehouse
                 forecast_complete.ask.destination = customer

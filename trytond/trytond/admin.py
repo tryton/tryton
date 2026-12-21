@@ -178,14 +178,10 @@ def run(options):
                             'ir.translation.update', type='wizard')
 
                         logger.info("set translations")
-                        session_id, _, _ = TranslationSet.create()
-                        TranslationSet.execute(session_id, {}, 'set_')
-                        TranslationSet.delete(session_id)
+                        TranslationSet().transition_set_()
 
                         logger.info("clean translations")
-                        session_id, _, _ = TranslationClean.create()
-                        TranslationClean.execute(session_id, {}, 'clean')
-                        TranslationClean.delete(session_id)
+                        TranslationClean().transition_clean()
 
                         for language in options.languages:
                             logger.info(
@@ -194,13 +190,9 @@ def run(options):
                                     ('code', '=', language),
                                     ])
 
-                            session_id, _, _ = TranslationUpdate.create()
-                            TranslationUpdate.execute(session_id, {
-                                    'start': {
-                                        'language': language.id,
-                                        },
-                                    }, 'update')
-                            TranslationUpdate.delete(session_id)
+                            translation_update = TranslationUpdate()
+                            translation_update.start.language = language
+                            translation_update.transition_update()
 
                         for module in options.update:
                             for language in options.languages:

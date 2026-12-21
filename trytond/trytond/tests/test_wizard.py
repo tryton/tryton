@@ -16,10 +16,10 @@ class WizardTestCase(DBTestCase):
         pool = Pool()
         Wizard = pool.get('test.test_wizard', type='wizard')
 
-        session_id, start_state, end_state = Wizard.create()
+        session_key, start_state, end_state = Wizard.create()
         self.assertEqual(start_state, 'start')
         self.assertEqual(end_state, 'end')
-        self.assertTrue(session_id)
+        self.assertTrue(session_key)
 
     @with_transaction()
     def test_delete(self):
@@ -27,8 +27,8 @@ class WizardTestCase(DBTestCase):
         pool = Pool()
         Wizard = pool.get('test.test_wizard', type='wizard')
 
-        session_id, _, _ = Wizard.create()
-        Wizard.delete(session_id)
+        session_key, _, _ = Wizard.create()
+        Wizard.delete(session_key)
 
     @with_transaction()
     def test_delete_different_user(self):
@@ -55,8 +55,8 @@ class WizardTestCase(DBTestCase):
         Group = pool.get('res.group')
         transaction = Transaction()
 
-        session, = Session.create([{}])
-        wizard = Wizard(session.id)
+        session, = Session.create([{'wizard': Wizard.__name__}])
+        wizard = Wizard(session)
         self.assertEqual(wizard.start.id, None)
         self.assertEqual(wizard.start.name, None)
         wizard.start.name = 'Test'
@@ -73,7 +73,7 @@ class WizardTestCase(DBTestCase):
             group_b,
             ]
         wizard._save()
-        wizard = Wizard(session.id)
+        wizard = Wizard(session)
         self.assertEqual(wizard.start.id, None)
         self.assertEqual(wizard.start.name, 'Test')
         self.assertEqual(wizard.start.user.id, transaction.user)
@@ -92,11 +92,11 @@ class WizardTestCase(DBTestCase):
         user = User(login='foo')
         user.save()
 
-        session_id, _, _ = Wizard.create()
+        session_key, start_state, _ = Wizard.create()
 
         with Transaction().set_user(user.id):
             with self.assertRaises(AccessError):
-                Wizard(session_id)
+                Wizard.execute(session_key, {}, start_state)
 
     @with_transaction()
     def test_execute(self):
@@ -104,8 +104,8 @@ class WizardTestCase(DBTestCase):
         pool = Pool()
         Wizard = pool.get('test.test_wizard', type='wizard')
 
-        session_id, start_state, end_state = Wizard.create()
-        result = Wizard.execute(session_id, {}, start_state)
+        session_key, start_state, end_state = Wizard.create()
+        result = Wizard.execute(session_key, {}, start_state)
         self.assertEqual(list(result.keys()), ['view'])
         self.assertEqual(result['view']['defaults'], {
                 'name': 'Test wizard',
@@ -128,7 +128,7 @@ class WizardTestCase(DBTestCase):
                     'validate': True,
                     },
                 ])
-        result = Wizard.execute(session_id, {
+        result = Wizard.execute(session_key, {
                 start_state: {
                     'name': 'Test Update',
                     }}, 'next_')
@@ -143,7 +143,7 @@ class WizardTestCase(DBTestCase):
         Wizard = pool.get('test.test_wizard', type='wizard')
         User = pool.get('res.user')
 
-        session_id, start_state, end_state = Wizard.create()
+        session_key, start_state, end_state = Wizard.create()
 
         user = User(login='foo')
         user.save()
@@ -157,7 +157,7 @@ class WizardTestCase(DBTestCase):
 
         with Transaction().set_user(user.id):
             with self.assertRaises(AccessError):
-                Wizard.execute(session_id, {}, start_state)
+                Wizard.execute(session_key, {}, start_state)
 
     @with_transaction(context={'_check_access': True})
     def test_execute_without_model_access(self):
@@ -174,11 +174,11 @@ class WizardTestCase(DBTestCase):
                     'perm_write': False,
                     }])
 
-        session_id, start_state, end_state = Wizard.create()
+        session_key, start_state, end_state = Wizard.create()
         with Transaction().set_user(user.id):
             with self.assertRaises(AccessError):
                 with Transaction().set_context(active_model='test.access'):
-                    Wizard.execute(session_id, {}, start_state)
+                    Wizard.execute(session_key, {}, start_state)
 
     @with_transaction(context={'_check_access': True})
     def test_execute_without_read_access(self):
@@ -189,13 +189,13 @@ class WizardTestCase(DBTestCase):
 
         user = User(login='foo')
         user.save()
-        session_id, start_state, end_state = Wizard.create()
+        session_key, start_state, end_state = Wizard.create()
 
         with Transaction().set_user(user.id):
             with self.assertRaises(AccessError):
                 with Transaction().set_context(
                         active_model='test.access', active_id=1):
-                    Wizard.execute(session_id, {}, start_state)
+                    Wizard.execute(session_key, {}, start_state)
 
     @with_transaction(context={'_check_access': True})
     def test_execute_wrong_model(self):
@@ -206,13 +206,13 @@ class WizardTestCase(DBTestCase):
 
         user = User(login='foo')
         user.save()
-        session_id, start_state, end_state = Wizard.create()
+        session_key, start_state, end_state = Wizard.create()
 
         with Transaction().set_user(user.id):
             with self.assertRaises(AccessError):
                 with Transaction().set_context(
                         active_model='test.test_wizard.start'):
-                    Wizard.execute(session_id, {}, start_state)
+                    Wizard.execute(session_key, {}, start_state)
 
     @with_transaction(context={'_check_access': True})
     def test_execute_without_model(self):
@@ -223,11 +223,11 @@ class WizardTestCase(DBTestCase):
 
         user = User(login='foo')
         user.save()
-        session_id, start_state, end_state = Wizard.create()
+        session_key, start_state, end_state = Wizard.create()
 
         with Transaction().set_user(user.id):
             with self.assertRaises(AccessError):
-                Wizard.execute(session_id, {}, start_state)
+                Wizard.execute(session_key, {}, start_state)
 
     @with_transaction(context={'_check_access': True})
     def test_execute_without_model_with_group(self):
@@ -239,11 +239,11 @@ class WizardTestCase(DBTestCase):
 
         user = User(login='foo', groups=[Group(name="Group")])
         user.save()
-        session_id, start_state, end_state = Wizard.create()
+        session_key, start_state, end_state = Wizard.create()
 
         with Transaction().set_user(user.id):
             with self.assertRaises(AccessError):
-                Wizard.execute(session_id, {}, start_state)
+                Wizard.execute(session_key, {}, start_state)
 
     @with_transaction(context={'_check_access': True})
     def test_execute_without_model_with_admin(self):
@@ -251,6 +251,6 @@ class WizardTestCase(DBTestCase):
         pool = Pool()
         Wizard = pool.get('test.test_wizard_no_model', type='wizard')
 
-        session_id, start_state, end_state = Wizard.create()
+        session_key, start_state, end_state = Wizard.create()
 
-        Wizard.execute(session_id, {}, start_state)
+        Wizard.execute(session_key, {}, start_state)

@@ -133,8 +133,7 @@ def validate_file(flavor, kind, xsd=None):
                     'date': Date.today(),
                     }])
 
-        session_id, _, _ = ProcessPayment.create()
-        process_payment = ProcessPayment(session_id)
+        process_payment = ProcessPayment()
         with Transaction().set_context(
                 active_model=Payment.__name__, active_ids=[payment.id]):
             _, data = process_payment.do_process(None)
@@ -338,8 +337,7 @@ class AccountPaymentSepaTestCase(
                         'date': Date.today(),
                         }])
 
-            session_id, _, _ = ProcessPayment.create()
-            process_payment = ProcessPayment(session_id)
+            process_payment = ProcessPayment()
             with Transaction().set_context(
                     active_model=Payment.__name__, active_ids=[payment.id]):
                 _, data = process_payment.do_process(None)
@@ -368,8 +366,7 @@ class AccountPaymentSepaTestCase(
                         },
                     ])
 
-            session_id, _, _ = ProcessPayment.create()
-            process_payment = ProcessPayment(session_id)
+            process_payment = ProcessPayment()
             payment_ids = [p.id for p in payments]
             with Transaction().set_context(
                     active_model=Payment.__name__, active_ids=payment_ids):
@@ -430,8 +427,7 @@ class AccountPaymentSepaTestCase(
                         'date': Date.today(),
                         }])
 
-            session_id, _, _ = ProcessPayment.create()
-            process_payment = ProcessPayment(session_id)
+            process_payment = ProcessPayment()
             payment_ids = [p.id for p in payments]
             with Transaction().set_context(
                     active_model=Payment.__name__, active_ids=payment_ids):

@@ -164,14 +164,75 @@ class Session(ModelSQL):
 
 class SessionWizard(ModelSQL):
     __name__ = 'ir.session.wizard'
+    _rec_name = 'key'
 
+    key = fields.Char("Key", required=True, strip=False)
+    wizard = fields.Char("Wizard", required=True, strip=False)
     data = fields.Text('Data')
 
     @classmethod
     def __setup__(cls):
         super().__setup__()
+        table = cls.__table__()
         cls.__rpc__ = {}
+        cls._sql_indexes.update({
+                Index(table,
+                    (table.key, Index.Equality(cardinality='high')),
+                    (table.create_uid, Index.Equality())),
+                })
+
+    @classmethod
+    def default_key(cls, nbytes=None):
+        return token_hex(nbytes)
 
     @staticmethod
     def default_data():
         return json.dumps({})
+
+    @classmethod
+    def new(cls, wizard, values=None):
+        "Create a new session for the transaction user and return the key."
+        if values is None:
+            values = {}
+        values = values.copy()
+        values['wizard'] = wizard
+        session, = cls.create([values])
+        return session.key
+
+    @classmethod
+    def remove(cls, key):
+        "Delete the key session"
+        sessions = cls.search([
+                ('key', '=', key),
+                ])
+        cls.delete(sessions)
+
+    @classmethod
+    def check(cls, user, wizard, key, domain=None):
+        """
+        Check user key against max_age and delete old one.
+        Return the instance if the key is still valid.
+        """
+        now = datetime.datetime.now()
+        timeout = datetime.timedelta(
+            seconds=config.getint('session', 'max_age'))
+        sessions = cls.search([
+                ('create_uid', '=', user),
+                ])
+        find = None
+        with cls.bulk_delete() as delete:
+            for session in sessions:
+                if abs(session.create_date - now) < timeout:
+                    if (compare_digest(session.wizard, wizard)
+                            and compare_digest(session.key, key)):
+                        find = session
+                else:
+                    delete.push(session)
+        return find
+
+    @classmethod
+    def preprocess_values(cls, mode, values):
+        values = super().preprocess_values(mode, values)
+        if mode == 'create' and 'key' not in values:
+            values['key'] = cls.default_key()
+        return values

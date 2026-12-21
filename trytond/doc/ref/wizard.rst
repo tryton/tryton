@@ -12,12 +12,14 @@ There is also a more :ref:`practical introduction into wizards
 
 .. _`finite state machine`: http://en.wikipedia.org/wiki/Finite-state_machine
 
-.. class:: Wizard(session_id)
+.. class:: Wizard([session])
 
    This is the base for any wizard.
    It contains the engine for the finite state machine.
    A wizard must have some :class:`State` instance attributes that the engine
    uses.
+   The ``session`` is an optional instance of `Session Wizard
+   <model-ir.session.wizard>`.
 
 Class attributes are:
 
@@ -87,13 +89,13 @@ Class methods are:
 .. classmethod:: Wizard.create()
 
    Create a session for the wizard and returns a tuple containing the session
-   id, the starting and ending state.
+   key, the starting and ending state.
 
    .. warning::
       The wizard's access rights do not apply to the creation of a session.
       No ``active_`` keywords are set in the context either.
 
-.. classmethod:: Wizard.delete(session_id)
+.. classmethod:: Wizard.delete(session_key)
 
    Delete the session and run the :attr:`Wizard.end_state` method if exists.
 
@@ -101,11 +103,12 @@ Class methods are:
       The wizard's access rights do not apply to the creation of a session.
       No ``active_`` keywords are set in the context either.
 
-.. classmethod:: Wizard.execute(session_id, data, state_name)
+.. classmethod:: Wizard.execute(session_key, data, state_name)
 
    Execute the wizard for the state.
 
-   ``session_id`` is a session id.
+   ``session_key`` is a key from the `Session Wizard
+   <model-ir.session.wizard>`.
 
    ``data`` is a dictionary with the session data to update.
 

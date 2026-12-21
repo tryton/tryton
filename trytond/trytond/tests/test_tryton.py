@@ -124,10 +124,7 @@ def activate_module(modules, lang='en'):
 
             ActivateUpgrade = pool.get('ir.module.activate_upgrade',
                 type='wizard')
-            instance_id, _, _ = ActivateUpgrade.create()
-            transaction.commit()
-            ActivateUpgrade(instance_id).transition_upgrade()
-            ActivateUpgrade.delete(instance_id)
+            ActivateUpgrade().transition_upgrade()
             transaction.commit()
     backup_db_cache(name)
 
@@ -888,15 +885,14 @@ class ModuleTestCase(DBTestCase):
         for wizard_name, wizard in Pool().iterobject(type='wizard'):
             if not isregisteredby(wizard, self.module, type_='wizard'):
                 continue
-            session_id, start_state, _ = wizard.create()
             with self.subTest(wizard=wizard_name):
-                self.assertIn(start_state, wizard.states.keys(),
+                self.assertIn(wizard.start_state, wizard.states.keys(),
                     msg='Unknown start state '
                     '"%(state)s" on wizard "%(wizard)s"' % {
-                        'state': start_state,
+                        'state': wizard.start_state,
                         'wizard': wizard_name,
                         })
-            wizard_instance = wizard(session_id)
+            wizard_instance = wizard()
             for state_name, state in wizard_instance.states.items():
                 with self.subTest(wizard=wizard_name, state=state_name):
                     if isinstance(state, StateView):

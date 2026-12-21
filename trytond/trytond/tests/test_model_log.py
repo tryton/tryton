@@ -182,8 +182,8 @@ class ModelLogTestCase(DBTestCase):
                 active_model=Model.__name__,
                 active_id=record.id,
                 active_ids=[record.id]):
-            session_id, _, _ = Wizard.create()
-            Wizard.execute(session_id, {}, 'modification')
+            session_key, _, _ = Wizard.create()
+            Wizard.execute(session_key, {}, 'modification')
         transaction._store_log_records()
 
         log, = Log.search([('resource', '=', str(record))])
@@ -205,8 +205,8 @@ class ModelLogTestCase(DBTestCase):
                 active_model=Model.__name__,
                 active_id=record.id,
                 active_ids=[record.id]):
-            session_id, _, _ = Wizard.create()
-            Wizard.execute(session_id, {}, 'no_modification')
+            session_key, _, _ = Wizard.create()
+            Wizard.execute(session_key, {}, 'no_modification')
         transaction._store_log_records()
 
         logs = Log.search([('resource', '=', str(record))])

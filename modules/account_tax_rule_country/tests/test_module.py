@@ -27,8 +27,7 @@ class AccountTaxRuleCountryTestCase(CompanyTestMixin, ModuleTestCase):
             create_chart(company, tax=True)
             root, = Account.search([('parent', '=', None)])
 
-            session_id, _, _ = UpdateChart.create()
-            update_chart = UpdateChart(session_id)
+            update_chart = UpdateChart()
             update_chart.start.account = root
             update_chart.transition_update()
 

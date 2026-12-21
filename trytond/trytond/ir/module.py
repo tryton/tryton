@@ -473,7 +473,7 @@ class ModuleActivateUpgrade(Wizard):
             'modules': [m.id for m in modules],
             }
 
-    def __init__(self, session_id):
+    def __init__(self, session=None):
         pass
 
     def _save(self):

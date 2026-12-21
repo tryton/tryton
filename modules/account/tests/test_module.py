@@ -63,8 +63,7 @@ def create_chart(company, tax=False, chart='account.account_template_root_en'):
                                         }])],
                         }])
 
-    session_id, _, _ = CreateChart.create()
-    create_chart = CreateChart(session_id)
+    create_chart = CreateChart()
     create_chart.account.account_template = template
     create_chart.account.company = company
     create_chart.transition_create_account()
@@ -146,8 +145,7 @@ def close_fiscalyear(fiscalyear):
             ('code', '=', '3.2.1'),
             ])
 
-    session_id = BalanceNonDeferral.create()[0]
-    balance_non_deferral = BalanceNonDeferral(session_id)
+    balance_non_deferral = BalanceNonDeferral()
 
     balance_non_deferral.start.fiscalyear = fiscalyear
     balance_non_deferral.start.journal = journal_closing
@@ -195,8 +193,7 @@ class AccountTestCase(
             tax, = Tax.search([])
             Tax.copy([tax.id])
 
-            session_id, _, _ = UpdateChart.create()
-            update_chart = UpdateChart(session_id)
+            update_chart = UpdateChart()
             update_chart.start.account = root
             update_chart.transition_update()
 
@@ -2167,8 +2164,7 @@ class AccountTestCase(
 
         with set_company(company):
             account, = Account.search([('parent', '=', None)])
-            session_id, _, _ = UpdateChart.create()
-            update_chart = UpdateChart(session_id)
+            update_chart = UpdateChart()
             update_chart.start.account = account
             update_chart.transition_update()
 
@@ -2255,8 +2251,7 @@ class AccountTestCase(
 
         with set_company(company):
             account, = Account.search([('parent', '=', None)])
-            session_id, _, _ = UpdateChart.create()
-            update_chart = UpdateChart(session_id)
+            update_chart = UpdateChart()
             update_chart.start.account = account
             update_chart.transition_update()
 
@@ -2290,8 +2285,7 @@ class AccountTestCase(
             cash.save()
             self.assertFalse(cash.active)
 
-            session_id, _, _ = UpdateChart.create()
-            update_chart = UpdateChart(session_id)
+            update_chart = UpdateChart()
             update_chart.start.account = root
             update_chart.transition_update()
 
@@ -2340,8 +2334,7 @@ class AccountTestCase(
 
         with set_company(company):
             account, = Account.search([('parent', '=', None)])
-            session_id, _, _ = UpdateChart.create()
-            update_chart = UpdateChart(session_id)
+            update_chart = UpdateChart()
             update_chart.start.account = account
             update_chart.transition_update()
 

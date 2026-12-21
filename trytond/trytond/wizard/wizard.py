@@ -199,6 +199,7 @@ class Wizard(URLMixin, PoolBase):
     start_state = 'start'
     end_state = 'end'
     _readonly = False
+    _session = None
 
     @classmethod
     def __setup__(cls):
@@ -312,33 +313,34 @@ class Wizard(URLMixin, PoolBase):
     def create(cls):
         "Create a session"
         Session = Pool().get('ir.session.wizard')
-        return (Session.create([{}])[0].id, cls.start_state, cls.end_state)
+        return (Session.new(cls.__name__), cls.start_state, cls.end_state)
 
     @classmethod
-    def delete(cls, session_id):
+    def delete(cls, session_key):
         "Delete the session"
         pool = Pool()
         Session = pool.get('ir.session.wizard')
         transaction = Transaction()
-        session = Session(session_id)
-        if session.create_uid.id != transaction.user:
+        session = Session.check(
+            transaction.user, cls.__name__, session_key)
+        if session is None:
             raise AccessError(
                 gettext('ir.msg_access_wizard_error', wizard=cls.__name__))
         end = getattr(cls, cls.end_state, None)
         if end:
-            wizard = cls(session_id)
+            wizard = cls(session)
             action = end(wizard)
         else:
             action = None
-        Session.delete([session])
+        Session.remove(session_key)
         return action
 
     @classmethod
-    def execute(cls, session_id, data, state_name):
+    def execute(cls, session_key, data, state_name):
         '''
         Execute the wizard state.
 
-        session_id is a Session id
+        session_key is a Session key
         data is a dictionary with the session data to update
         state_name is the name of state to execute
 
@@ -350,10 +352,16 @@ class Wizard(URLMixin, PoolBase):
                 - ``values``: a dictionary with values
                 - ``buttons``: a list of buttons
         '''
+        pool = Pool()
+        Session = pool.get('ir.session.wizard')
         transaction = Transaction()
         counter = transaction.counter
         cls.check_access()
-        wizard = cls(session_id)
+        session = Session.check(transaction.user, cls.__name__, session_key)
+        if session is None:
+            raise AccessError(
+                gettext('ir.msg_access_wizard_error', wizard=cls.__name__))
+        wizard = cls(session)
         for key, values in data.items():
             record = getattr(wizard, key)
             for field, value in values.items():
@@ -409,17 +417,12 @@ class Wizard(URLMixin, PoolBase):
                 result.setdefault('actions', []).append(do_result)
         return result
 
-    def __init__(self, session_id):
+    def __init__(self, session=None):
         pool = Pool()
-        Session = pool.get('ir.session.wizard')
-        transaction = Transaction()
-        session = Session(session_id)
-        if session.create_uid.id != transaction.user:
-            raise AccessError(
-                gettext('ir.msg_access_wizard_error', wizard=self.__name__))
-        self._session_id = session.id
+        self._session = session
         data = defaultdict(dict)
-        data.update(json.loads(session.data, object_hook=JSONDecoder()))
+        if session:
+            data.update(json.loads(session.data, object_hook=JSONDecoder()))
         for state_name, state in self.states.items():
             if isinstance(state, StateView):
                 View = pool.get(state.model_name)
@@ -433,17 +436,14 @@ class Wizard(URLMixin, PoolBase):
 
     def _save(self):
         "Save the session in database"
-        Session = Pool().get('ir.session.wizard')
         data = {}
         for state_name, state in self.states.items():
             if isinstance(state, StateView):
                 data[state_name] = getattr(self, state_name)._default_values
-        session = Session(self._session_id)
         data = json.dumps(data, cls=JSONEncoder, separators=(',', ':'))
-        if data != session.data.encode('utf-8'):
-            Session.write([session], {
-                    'data': data,
-                    })
+        if data != self._session.data.encode('utf-8'):
+            self._session.data = data
+            self._session.save()
 
     @cached_property
     def model(self):

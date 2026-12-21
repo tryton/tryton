@@ -27,13 +27,9 @@ class PartyCheckEraseMixin:
         "Test check erase of party"
         pool = Pool()
         Erase = pool.get('party.erase', type='wizard')
-        Session = pool.get('ir.session.wizard')
         party = self.setup_check_erase_party()
 
-        session = Session()
-        session.save()
-
-        Erase(session.id).check_erase(party)
+        Erase().check_erase(party)
 
     def setup_check_erase_party(self):
         pool = Pool()

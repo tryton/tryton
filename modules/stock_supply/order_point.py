@@ -229,6 +229,6 @@ class OrderPoint(ModelSQL, ModelView):
     def supply_stock(cls):
         pool = Pool()
         StockSupply = pool.get('stock.supply', type='wizard')
-        session_id, _, _ = StockSupply.create()
-        StockSupply.execute(session_id, {}, 'create_')
-        StockSupply.delete(session_id)
+        session_key, _, _ = StockSupply.create()
+        StockSupply.execute(session_key, {}, 'create_')
+        StockSupply.delete(session_key)
