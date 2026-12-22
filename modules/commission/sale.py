@@ -20,6 +20,9 @@ class Sale(metaclass=PoolMeta):
             },
         help="The agent who receives a commission for the sale.")
 
+    def _get_invoice_grouping_fields(self, invoice):
+        return super()._get_invoice_grouping_fields(invoice) | {'agent'}
+
     def _get_invoice(self):
         invoice = super()._get_invoice()
         invoice.agent = self.agent
