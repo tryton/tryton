@@ -584,6 +584,39 @@ class ImmutableDictTestCase(TestCase):
         self.assertEqual(original['foo'], copy['foo'])
         self.assertIsNot(original['foo'], copy['foo'])
 
+    def test_or(self):
+        "or with a dict"
+        d = ImmutableDict(foo=1)
+
+        ored = d | {'bar': 2}
+        self.assertEqual(ored, {'foo': 1, 'bar': 2})
+        self.assertIsInstance(ored, ImmutableDict)
+
+        ored = d | {'foo': 2}
+        self.assertEqual(ored, {'foo': 2})
+
+    def test_or_notimplemented(self):
+        "or returns NotImplemented when the other does not support it"
+        d = ImmutableDict(foo=1)
+
+        self.assertEqual(d.__or__(None), NotImplemented)
+
+    def test_ror(self):
+        "reverse-or with a dict"
+        d = ImmutableDict(foo=1)
+        rored = {'bar': 2} | d
+        self.assertEqual(rored, {'foo': 1, 'bar': 2})
+        self.assertNotIsInstance(rored, ImmutableDict)
+
+        rored = {'foo': 2} | d
+        self.assertEqual(rored, {'foo': 1})
+
+    def test_ror_notimplemented(self):
+        "or returns NotImplemented when the other does not support it"
+        d = ImmutableDict(foo=1)
+
+        self.assertEqual(d.__ror__(None), NotImplemented)
+
 
 class DomainInversionTestCase(TestCase):
     "Test domain_inversion"

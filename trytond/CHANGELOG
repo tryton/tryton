@@ -1,3 +1,4 @@
+* Implement __or__ for ImmutableDict
 * Use a random session for wizards and enforce the same wizard
 * Add support for Python 3.15
 * Remove support for Python 3.10

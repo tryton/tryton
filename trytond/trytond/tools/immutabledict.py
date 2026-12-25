@@ -14,6 +14,12 @@ class ImmutableDict(dict):
         return ImmutableDict(
             (k, deepcopy(v, memo=memo)) for k, v in self.items())
 
+    def __or__(self, other):
+        value = super().__or__(other)
+        if value is NotImplemented:
+            return NotImplemented
+        return ImmutableDict(value)
+
     __setitem__ = _not_allowed
     __delitem__ = _not_allowed
     __ior__ = _not_allowed
