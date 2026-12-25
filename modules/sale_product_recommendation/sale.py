@@ -69,7 +69,11 @@ class SaleMixin:
                 'invisible': (
                     (Eval('state') != 'draft')
                     | ~Eval('recommended_products')),
-                }),
+                },
+            context={
+                'company': Eval('company', -1),
+                },
+            depends={'company'}),
         'on_change_with_recommended_products')
 
     @fields.depends('state')
